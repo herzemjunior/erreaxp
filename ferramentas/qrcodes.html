@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ERREAXP · Folha de QR Codes</title>
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/erreaxp.css">
+  <style>
+    main{max-width:1000px;margin:0 auto;padding:28px 20px 60px}
+    .folha{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:20px}
+    .et{background:#fff;color:#111;border-radius:14px;padding:16px;text-align:center;break-inside:avoid}
+    .et canvas{width:100%;height:auto;image-rendering:pixelated}
+    .et b{display:block;font-size:15px;margin-top:6px}
+    .et small{display:block;font-size:10px;color:#555;word-break:break-all;margin-top:4px}
+    @media print{body{background:#fff}.nao-imprimir{display:none}.folha{grid-template-columns:repeat(3,1fr);gap:8mm}.et{border:1px solid #ccc;border-radius:0}}
+  </style>
+</head>
+<body>
+<main>
+  <div class="nao-imprimir">
+    <p class="eyebrow">Ferramenta · ERREAXP</p>
+    <h1 style="margin:8px 0">Folha de QR Codes</h1>
+    <p style="color:var(--text-2)">Todos os objetos do catálogo, prontos para imprimir e colar em materiais didáticos. Cada código leva direto à página do objeto.</p>
+    <button class="btn btn-primary" onclick="print()">Imprimir</button>
+  </div>
+  <div class="folha" id="folha"></div>
+</main>
+<script type="module">
+  import { carregarCatalogo, carregarObjeto, urlPublica, esc } from '../assets/js/dados.js';
+  import { desenharQR } from '../assets/js/qr.js';
+  const cat = await carregarCatalogo();
+  for (const e of cat.objetos) {
+    try {
+      const o = await carregarObjeto(e.id);
+      if (o.demonstracao) continue;
+      const url = urlPublica(o.id, cat);
+      const div = document.createElement('div'); div.className = 'et';
+      div.appendChild(await desenharQR(url, 600));
+      div.insertAdjacentHTML('beforeend', `<b>${esc(o.nome)}</b><small>${esc(url)}</small>`);
+      document.querySelector('#folha').appendChild(div);
+    } catch (err) { console.warn(err); }
+  }
+</script>
+</body>
+</html>

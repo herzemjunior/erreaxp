@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ERREAXP · Gerar imagem de apresentação</title>
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/erreaxp.css">
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+  <style>
+    main{max-width:900px;margin:0 auto;padding:28px 20px 60px}
+    .palco{width:100%;aspect-ratio:4/3;border-radius:18px;border:1px solid var(--line);
+      background:radial-gradient(65% 65% at 50% 45%,#232830 0%,#13161a 65%,#0d0f12 100%)}
+    model-viewer{width:100%;height:100%}
+    .linha{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+    input{height:44px;border-radius:12px;background:var(--surface);border:1px solid var(--line-strong);padding:0 12px}
+    p{color:var(--text-2)}
+  </style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Ferramenta · ERREAXP</p>
+  <h1 style="margin:8px 0">Imagem de apresentação (preview.webp)</h1>
+  <p>Gira o modelo até o melhor ângulo e baixe a imagem. O fundo fica transparente e se integra aos cards do catálogo. Salve o arquivo como <code>preview.webp</code> na pasta do objeto.</p>
+  <div class="linha">
+    <input id="id" placeholder="identificador (ex.: hk)" aria-label="Identificador do objeto">
+    <button class="btn" id="abrir" type="button">Carregar</button>
+  </div>
+  <div class="palco"><model-viewer id="mv" camera-controls environment-image="neutral" shadow-intensity="1" exposure="1" interaction-prompt="none"></model-viewer></div>
+  <div class="linha">
+    <button class="btn btn-primary" id="baixar" type="button" disabled>Baixar preview.webp (1200 × 900)</button>
+    <button class="btn" id="camera" type="button" disabled>Copiar ângulo da câmera</button>
+  </div>
+  <p id="msg" style="font-size:13px"></p>
+</main>
+<script type="module">
+  import { carregarObjeto } from '../assets/js/dados.js';
+  const $ = (s) => document.querySelector(s);
+  const mv = $('#mv');
+  const params = new URLSearchParams(location.search);
+  let obj;
+  async function abrir(id) {
+    try {
+      obj = await carregarObjeto(id);
+      const c = obj.camera, l = obj.iluminacao;
+      mv.cameraOrbit = c.orbita; mv.cameraTarget = c.alvo; mv.fieldOfView = c.campo_visao;
+      mv.exposure = l.exposicao; mv.shadowIntensity = l.sombra; mv.shadowSoftness = l.suavidade_sombra;
+      mv.environmentImage = l.ambiente;
+      mv.src = (obj.variantes.find((v) => v.id === params.get('variante')) || obj.variantes[0]).glb;
+      $('#msg').textContent = 'Carregando…';
+    } catch (e) { $('#msg').textContent = e.message; }
+  }
+  mv.addEventListener('load', () => { $('#baixar').disabled = $('#camera').disabled = false; $('#msg').textContent = 'Pronto. Ajuste o ângulo e baixe.'; document.body.dataset.pronto = '1'; });
+  mv.addEventListener('error', () => { $('#msg').textContent = 'Falha ao carregar o GLB.'; });
+  $('#abrir').onclick = () => abrir($('#id').value.trim());
+  $('#baixar').onclick = async () => {
+    const blob = await mv.toBlob({ mimeType: 'image/webp', qualityArgument: 0.9, idealAspect: true });
+    // Reescala para 1200×900 mantendo a transparência.
+    const bmp = await createImageBitmap(blob);
+    const cv = Object.assign(document.createElement('canvas'), { width: 1200, height: 900 });
+    const g = cv.getContext('2d');
+    const k = Math.min(1200 / bmp.width, 900 / bmp.height);
+    g.drawImage(bmp, (1200 - bmp.width * k) / 2, (900 - bmp.height * k) / 2, bmp.width * k, bmp.height * k);
+    const fim = await new Promise((ok) => cv.toBlob(ok, 'image/webp', 0.88));
+    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(fim), download: 'preview.webp' });
+    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  };
+  $('#camera').onclick = async () => {
+    const o = mv.getCameraOrbit(), t = mv.getCameraTarget();
+    const txt = JSON.stringify({ orbita: `${(o.theta * 180 / Math.PI).toFixed(1)}deg ${(o.phi * 180 / Math.PI).toFixed(1)}deg ${o.radius.toFixed(3)}m`, alvo: `${t.x.toFixed(3)}m ${t.y.toFixed(3)}m ${t.z.toFixed(3)}m` }, null, 2);
+    try { await navigator.clipboard.writeText(txt); $('#msg').textContent = 'Copiado: ' + txt; } catch { $('#msg').textContent = txt; }
+  };
+  const id = params.get('id'); if (id) { $('#id').value = id; abrir(id); }
+</script>
+</body>
+</html>

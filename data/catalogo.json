@@ -1,0 +1,23 @@
+{
+  "versao_catalogo": 1,
+  "site": {
+    "nome": "ERREAXP",
+    "url_publica": ""
+  },
+  "destaque": "hk",
+  "categorias": [
+    "Imunologia",
+    "Citologia",
+    "Anatomia",
+    "Parasitologia",
+    "Microbiologia",
+    "Fisiologia",
+    "Biologia molecular",
+    "Educação",
+    "Objetos demonstrativos",
+    "Outras áreas do conhecimento"
+  ],
+  "objetos": [
+    "hk"
+  ]
+}

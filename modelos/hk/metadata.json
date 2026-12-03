@@ -1,0 +1,138 @@
+{
+  "schema": "erreaxp/objeto@1",
+  "id": "hk",
+  "nome": "Monograma HK",
+  "subtitulo": "Objeto 001 · primeira prova de conceito do ERREAXP",
+  "categoria": "Objetos demonstrativos",
+  "descricao": "Monograma tridimensional produzido por inteligência artificial a partir de um logotipo e testado em realidade aumentada em um Samsung Galaxy S23 Ultra. Serve como referência do fluxo imagem → modelagem por IA → GLB → RA.",
+  "tags": ["prova de conceito", "monograma", "extrusão", "materiais PBR", "logotipo"],
+  "tipo_representacao": "objeto_demonstrativo",
+  "versao": "1.0.0",
+  "autor": "Prof. Herzem Junior",
+  "producao": "Geometria gerada por script Python escrito por IA (OpenCV, Shapely e trimesh) a partir do logotipo em imagem.",
+  "data": "2026-12",
+  "arquivos": {
+    "glb": "model.glb",
+    "preview": "preview.webp",
+    "usdz": null,
+    "stl": null,
+    "educacional_glb": null,
+    "fonte": "source.py"
+  },
+  "variantes": [
+    { "id": "signature", "nome": "Signature — com pedestal e órbitas", "glb": "model.glb" },
+    { "id": "monograma", "nome": "Monograma isolado", "glb": "monograma.glb" }
+  ],
+  "dimensoes_m": { "largura": 0.278, "altura": 0.301, "profundidade": 0.253 },
+  "camera": {
+    "orbita": "20deg 80deg auto",
+    "alvo": "auto auto auto",
+    "campo_visao": "auto",
+    "rotacao_automatica": true
+  },
+  "iluminacao": {
+    "ambiente": "neutral",
+    "exposicao": 1.1,
+    "sombra": 1,
+    "suavidade_sombra": 1
+  },
+  "ra": {
+    "modos": "webxr scene-viewer quick-look",
+    "escala": "auto",
+    "posicionamento": "floor"
+  },
+  "pedagogia": {
+    "resumo": "O objeto mostra como uma imagem plana se transforma em geometria tridimensional real: contornos extraídos, polígonos com furos, extrusão, triangulação e materiais físicos (PBR).",
+    "objetivos": [
+      "Reconhecer as etapas do fluxo prompt ou imagem → modelagem por IA → GLB → realidade aumentada.",
+      "Diferenciar geometria tridimensional real de uma imagem aplicada sobre um plano.",
+      "Identificar como materiais metálicos e não metálicos são descritos em um modelo PBR."
+    ],
+    "publico": "Professores e estudantes interessados em produção de objetos 3D educacionais."
+  },
+  "anotacoes": [
+    {
+      "id": "letra-h",
+      "variantes": ["signature"],
+      "nome": "Letra H",
+      "posicao": [-0.06, 0.2, 0.006],
+      "normal": [0, 0, 1],
+      "resumo": "Contorno extraído do logotipo e extrudado em 12 mm.",
+      "funcao": "Elemento principal de identidade do monograma.",
+      "caracteristicas": "Sólido com espessura de 12 mm, chanfro de 0,19 mm nas bordas e material ouro rosé metálico (rugosidade 0,24).",
+      "explicacao": "O script lê o canal de transparência do logotipo, encontra os contornos com OpenCV, converte-os em polígonos com furos (Shapely) e os extruda. As faces planas são triangulações de Delaunay restritas.",
+      "curiosidade": "O nome escrito na parte inferior do logotipo foi recortado de propósito antes da vetorização; apenas o monograma virou geometria.",
+      "relacoes": "Compartilha a mesma malha e o mesmo material da letra K; ambas formam um único objeto chamado “HK original”."
+    },
+    {
+      "id": "letra-k",
+      "variantes": ["signature"],
+      "nome": "Letra K e floreio",
+      "posicao": [0.0429, 0.1229, 0.006],
+      "normal": [0, 0, 1],
+      "resumo": "Traços finos e curvas preservados do desenho original.",
+      "funcao": "Completa o monograma e entrelaça-se com o H.",
+      "caracteristicas": "Os traços curvos foram simplificados com tolerância de 0,65 pixel, mantendo a fluidez do desenho sem excesso de polígonos.",
+      "explicacao": "Curvas de uma imagem não existem como fórmulas: são aproximadas por muitos segmentos retos. Quanto menor a tolerância, mais fiel e mais pesada fica a geometria.",
+      "relacoes": "Os furos internos (contraformas) são polígonos “filhos” dos contornos externos na hierarquia do OpenCV."
+    },
+    {
+      "id": "orbitas",
+      "variantes": ["signature"],
+      "nome": "Órbitas e articulações",
+      "posicao": [0.139, 0.162, 0],
+      "normal": [1, 0, 0],
+      "resumo": "Três anéis dourados de 13,5 cm de raio em planos diferentes.",
+      "funcao": "Elemento decorativo que envolve o monograma e evidencia a percepção de volume ao girar o objeto.",
+      "caracteristicas": "Três toros com seção de 1,55 mm, inclinados em ângulos distintos, e quatro pequenas esferas de 4 mm nos pontos de junção.",
+      "explicacao": "Toros e esferas são primitivas geradas matematicamente (não vêm da imagem). Combiná-las com a geometria extrudada mostra que um mesmo arquivo GLB pode reunir peças de origens diferentes.",
+      "curiosidade": "Em realidade aumentada, os anéis ajudam a perceber a profundidade quando você caminha ao redor do objeto."
+    },
+    {
+      "id": "suporte",
+      "variantes": ["signature"],
+      "nome": "Suporte dourado",
+      "posicao": [0, 0.024, 0.016],
+      "normal": [0, 0, 1],
+      "resumo": "Peça que une o monograma ao pedestal.",
+      "caracteristicas": "Cilindro de 16 mm de raio em ouro champanhe metálico (rugosidade 0,26).",
+      "relacoes": "Fica entre o pedestal de ônix e a base do monograma."
+    },
+    {
+      "id": "pedestal",
+      "variantes": ["signature"],
+      "nome": "Pedestal de ônix",
+      "posicao": [0, 0.011, 0.093],
+      "normal": [0, 0, 1],
+      "resumo": "Base escura que dá estabilidade visual ao objeto.",
+      "funcao": "Apoia o conjunto e define o “chão” do objeto em realidade aumentada.",
+      "caracteristicas": "Cilindro de 9,3 cm de raio e 1,9 cm de altura, material não metálico polido, com um friso dourado na base.",
+      "explicacao": "No modelo PBR, o pedestal tem metalicidade baixa (0,15) e por isso reflete a luz como uma pedra polida, enquanto as peças douradas (metalicidade 1) refletem o ambiente com a cor do metal.",
+      "relacoes": "Como o modelo começa em y = 0, o pedestal fica exatamente sobre a superfície detectada em RA."
+    },
+    {
+      "id": "letra-h-m",
+      "variantes": ["monograma"],
+      "nome": "Letra H",
+      "posicao": [-0.06, 0.1257, 0.006],
+      "normal": [0, 0, 1],
+      "resumo": "Contorno extraído do logotipo e extrudado em 12 mm."
+    },
+    {
+      "id": "letra-k-m",
+      "variantes": ["monograma"],
+      "nome": "Letra K e floreio",
+      "posicao": [0.0429, 0.0486, 0.006],
+      "normal": [0, 0, 1],
+      "resumo": "Traços finos e curvas preservados do desenho original."
+    }
+  ],
+  "referencias": [
+    { "texto": "Khronos Group. glTF 2.0 Specification.", "url": "https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html" },
+    { "texto": "Google. <model-viewer> — documentação.", "url": "https://modelviewer.dev/" }
+  ],
+  "validacao": {
+    "status": "nao_aplicavel",
+    "observacao": "Objeto demonstrativo, sem conteúdo científico a validar."
+  }
+}

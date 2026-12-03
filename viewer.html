@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ERREAXP · Visualizador</title>
+  <meta name="description" content="Visualizador tridimensional e de realidade aumentada do ERREAXP.">
+  <meta name="theme-color" content="#0a0b0d">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/manrope-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/erreaxp.css">
+  <!-- Mesmo motor testado na v1 (Google Model Viewer 4.0.0): WebXR, Scene Viewer e AR Quick Look. -->
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap" style="width:auto;margin:0 20px">
+      <div style="display:flex;align-items:center;gap:8px">
+        <a class="btn btn-ghost btn-icon" href="./#biblioteca" aria-label="Voltar ao catálogo" data-icon="voltar"></a>
+        <a class="brand" href="./" aria-label="ERREAXP, página inicial"><span data-icon="marca"></span><b>ERREAXP</b></a>
+      </div>
+      <nav>
+        <button class="btn btn-ghost btn-sm" id="btn-qr" type="button" data-icon-before="qr"><span>QR Code</span></button>
+        <a class="btn btn-ghost btn-sm" href="./#biblioteca"><span>Catálogo</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="viewer-page">
+    <div class="stage" id="stage" data-modo="identificacao">
+      <div class="progress" aria-hidden="true"><i id="progresso"></i></div>
+
+      <div class="stage-top">
+        <div class="seg" role="group" aria-label="Modo de exploração" id="modos">
+          <button type="button" data-modo="exploracao" aria-pressed="false" title="Objeto livre, sem marcações">Exploração</button>
+          <button type="button" data-modo="identificacao" aria-pressed="true" title="Nomes das estruturas">Identificação</button>
+          <button type="button" data-modo="aprendizagem" aria-pressed="false" title="Explicações pedagógicas">Aprendizagem</button>
+        </div>
+      </div>
+
+      <div class="stage-tools">
+        <button class="btn btn-icon" id="btn-girar" type="button" aria-pressed="true" aria-label="Rotação automática" title="Rotação automática" data-icon="girar"></button>
+        <button class="btn btn-icon" id="btn-camera" type="button" aria-label="Redefinir câmera" title="Redefinir câmera" data-icon="camera"></button>
+        <button class="btn btn-icon" id="btn-tela" type="button" aria-label="Tela cheia" title="Tela cheia" data-icon="telaCheia"></button>
+      </div>
+
+      <p class="stage-status" id="status" role="status">Carregando…</p>
+      <button class="btn btn-primary ar-cta" id="btn-ra" type="button" disabled data-icon-before="ra"><span>Preparando…</span></button>
+
+      <div class="info-card" id="info" hidden role="dialog" aria-modal="false" aria-labelledby="info-titulo"></div>
+    </div>
+
+    <aside class="side" id="lateral" aria-live="polite">
+      <p style="color:var(--text-3)">Carregando informações do objeto…</p>
+    </aside>
+  </main>
+
+  <dialog class="modal" id="guia-ra" aria-labelledby="guia-titulo">
+    <div class="modal-head">
+      <div><h2 id="guia-titulo">Antes de começar</h2><p>Leva poucos segundos.</p></div>
+      <button class="btn btn-ghost btn-icon" type="button" data-fechar aria-label="Fechar" data-icon="fechar"></button>
+    </div>
+    <div class="modal-body">
+      <ol class="ar-steps" id="passos-ra"></ol>
+      <label class="check"><input type="checkbox" id="nao-mostrar"> Não mostrar estas instruções novamente</label>
+      <button class="btn btn-primary" type="button" id="iniciar-ra" style="width:100%">Entendi, iniciar experiência</button>
+      <p class="ar-note">A câmera só é aberta depois que você tocar no botão acima. Para voltar ao 3D, use o botão de fechar ou “voltar” do aparelho.</p>
+    </div>
+  </dialog>
+
+  <script type="module" src="assets/js/visualizador.js"></script>
+</body>
+</html>

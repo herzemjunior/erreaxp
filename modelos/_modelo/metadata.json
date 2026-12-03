@@ -1,0 +1,49 @@
+{
+  "schema": "erreaxp/objeto@1",
+  "id": "identificador-do-objeto",
+  "nome": "Nome do objeto",
+  "subtitulo": "",
+  "categoria": "Imunologia",
+  "descricao": "Descrição curta (até 2 frases) exibida no card do catálogo.",
+  "tags": [],
+  "tipo_representacao": "esquematico",
+  "observacao_escala": "",
+  "versao": "1.0.0",
+  "autor": "Prof. Herzem Junior",
+  "producao": "Modelado por IA (informe a ferramenta) e revisado por …",
+  "data": "AAAA-MM",
+  "arquivos": {
+    "glb": "model.glb",
+    "preview": "preview.webp",
+    "usdz": null,
+    "stl": null,
+    "educacional_glb": null,
+    "fonte": null
+  },
+  "dimensoes_m": { "largura": 0.2, "altura": 0.2, "profundidade": 0.2 },
+  "camera": { "orbita": "0deg 75deg auto", "alvo": "auto auto auto", "campo_visao": "auto", "rotacao_automatica": true },
+  "iluminacao": { "ambiente": "neutral", "exposicao": 1, "sombra": 1, "suavidade_sombra": 1 },
+  "ra": { "modos": "webxr scene-viewer quick-look", "escala": "auto", "posicionamento": "floor" },
+  "pedagogia": {
+    "resumo": "",
+    "objetivos": [],
+    "publico": ""
+  },
+  "anotacoes": [
+    {
+      "id": "estrutura-1",
+      "nome": "Nome da estrutura",
+      "posicao": [0, 0.1, 0.05],
+      "normal": [0, 0, 1],
+      "resumo": "Uma frase.",
+      "funcao": "",
+      "caracteristicas": "",
+      "explicacao": "",
+      "curiosidade": "",
+      "relacoes": "",
+      "relevancia": ""
+    }
+  ],
+  "referencias": [],
+  "validacao": { "status": "pendente", "revisor": "", "data": "", "observacao": "" }
+}
