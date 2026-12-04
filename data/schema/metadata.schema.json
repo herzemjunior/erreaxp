@@ -3,67 +3,420 @@
   "$id": "erreaxp/objeto@1",
   "title": "ERREAXP · metadata.json de um objeto",
   "type": "object",
-  "required": ["schema", "id", "nome", "categoria", "descricao", "arquivos", "tipo_representacao", "validacao"],
+  "required": [
+    "schema",
+    "id",
+    "nome",
+    "categoria",
+    "descricao",
+    "arquivos",
+    "tipo_representacao",
+    "validacao"
+  ],
   "properties": {
-    "schema": { "const": "erreaxp/objeto@1" },
-    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$", "description": "Igual ao nome da pasta em modelos/" },
-    "nome": { "type": "string" },
-    "subtitulo": { "type": "string" },
-    "categoria": { "type": "string" },
-    "descricao": { "type": "string", "maxLength": 400 },
-    "tags": { "type": "array", "items": { "type": "string" } },
-    "demonstracao": { "type": "boolean", "description": "true = card de demonstração sem modelo 3D real" },
-    "tipo_representacao": { "enum": ["realista", "esquematico", "simplificado", "ilustrativo", "fora_de_escala", "objeto_demonstrativo"] },
-    "observacao_escala": { "type": "string" },
-    "versao": { "type": "string" },
-    "autor": { "type": "string" },
-    "producao": { "type": "string" },
-    "data": { "type": "string" },
-    "licenca": { "type": "string" },
+    "schema": {
+      "const": "erreaxp/objeto@1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "Igual ao nome da pasta em modelos/"
+    },
+    "nome": {
+      "type": "string"
+    },
+    "subtitulo": {
+      "type": "string"
+    },
+    "categoria": {
+      "type": "string"
+    },
+    "descricao": {
+      "type": "string",
+      "maxLength": 400
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "demonstracao": {
+      "type": "boolean",
+      "description": "true = card de demonstração sem modelo 3D real"
+    },
+    "tipo_representacao": {
+      "enum": [
+        "realista",
+        "esquematico",
+        "simplificado",
+        "ilustrativo",
+        "fora_de_escala",
+        "objeto_demonstrativo"
+      ]
+    },
+    "observacao_escala": {
+      "type": "string"
+    },
+    "versao": {
+      "type": "string"
+    },
+    "autor": {
+      "type": "string"
+    },
+    "producao": {
+      "type": "string"
+    },
+    "data": {
+      "type": "string"
+    },
+    "licenca": {
+      "type": "string"
+    },
     "arquivos": {
       "type": "object",
-      "required": ["glb", "preview"],
+      "required": [
+        "glb",
+        "preview"
+      ],
       "properties": {
-        "glb": { "type": ["string", "null"] },
-        "preview": { "type": ["string", "null"] },
-        "usdz": { "type": ["string", "null"] },
-        "stl": { "type": ["string", "null"] },
-        "educacional_glb": { "type": ["string", "null"] },
-        "fonte": { "type": ["string", "null"] }
+        "glb": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "preview": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "usdz": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "stl": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "educacional_glb": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fonte": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
       }
     },
     "variantes": {
       "type": "array",
-      "items": { "type": "object", "required": ["id", "nome", "glb"], "properties": { "id": { "type": "string" }, "nome": { "type": "string" }, "glb": { "type": "string" }, "usdz": { "type": "string" } } }
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "nome",
+          "glb"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "glb": {
+            "type": "string"
+          },
+          "usdz": {
+            "type": "string"
+          }
+        }
+      }
     },
-    "dimensoes_m": { "type": "object", "properties": { "largura": { "type": "number" }, "altura": { "type": "number" }, "profundidade": { "type": "number" } } },
-    "camera": { "type": "object", "properties": { "orbita": { "type": "string" }, "alvo": { "type": "string" }, "campo_visao": { "type": "string" }, "orbita_minima": { "type": "string" }, "orbita_maxima": { "type": "string" }, "rotacao_automatica": { "type": "boolean" } } },
-    "iluminacao": { "type": "object", "properties": { "ambiente": { "type": "string" }, "exposicao": { "type": "number" }, "sombra": { "type": "number" }, "suavidade_sombra": { "type": "number" } } },
-    "ra": { "type": "object", "properties": { "modos": { "type": "string" }, "escala": { "enum": ["auto", "fixed"] }, "posicionamento": { "enum": ["floor", "wall"] } } },
-    "pedagogia": { "type": "object", "properties": { "resumo": { "type": "string" }, "objetivos": { "type": "array", "items": { "type": "string" } }, "publico": { "type": "string" } } },
+    "dimensoes_m": {
+      "type": "object",
+      "properties": {
+        "largura": {
+          "type": "number"
+        },
+        "altura": {
+          "type": "number"
+        },
+        "profundidade": {
+          "type": "number"
+        }
+      }
+    },
+    "camera": {
+      "type": "object",
+      "properties": {
+        "orbita": {
+          "type": "string"
+        },
+        "alvo": {
+          "type": "string"
+        },
+        "campo_visao": {
+          "type": "string"
+        },
+        "orbita_minima": {
+          "type": "string"
+        },
+        "orbita_maxima": {
+          "type": "string"
+        },
+        "rotacao_automatica": {
+          "type": "boolean"
+        }
+      }
+    },
+    "iluminacao": {
+      "type": "object",
+      "properties": {
+        "ambiente": {
+          "type": "string"
+        },
+        "exposicao": {
+          "type": "number"
+        },
+        "sombra": {
+          "type": "number"
+        },
+        "suavidade_sombra": {
+          "type": "number"
+        }
+      }
+    },
+    "ra": {
+      "type": "object",
+      "properties": {
+        "modos": {
+          "type": "string"
+        },
+        "escala": {
+          "enum": [
+            "auto",
+            "fixed"
+          ]
+        },
+        "posicionamento": {
+          "enum": [
+            "floor",
+            "wall"
+          ]
+        }
+      }
+    },
+    "pedagogia": {
+      "type": "object",
+      "properties": {
+        "resumo": {
+          "type": "string"
+        },
+        "objetivos": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "publico": {
+          "type": "string"
+        },
+        "sugestao_uso": {
+          "type": "string"
+        }
+      }
+    },
     "anotacoes": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "nome", "posicao"],
+        "required": [
+          "id",
+          "nome",
+          "posicao"
+        ],
         "properties": {
-          "id": { "type": "string" },
-          "nome": { "type": "string" },
-          "posicao": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3, "description": "metros, no sistema de coordenadas do GLB (Y para cima)" },
-          "normal": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
-          "variantes": { "type": "array", "items": { "type": "string" } },
-          "resumo": { "type": "string" },
-          "funcao": { "type": "string" },
-          "caracteristicas": { "type": "string" },
-          "explicacao": { "type": "string" },
-          "curiosidade": { "type": "string" },
-          "relacoes": { "type": "string" },
-          "relevancia": { "type": "string" }
+          "id": {
+            "type": "string"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "posicao": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3,
+            "description": "metros, no sistema de coordenadas do GLB (Y para cima)"
+          },
+          "normal": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "variantes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "resumo": {
+            "type": "string"
+          },
+          "funcao": {
+            "type": "string"
+          },
+          "caracteristicas": {
+            "type": "string"
+          },
+          "explicacao": {
+            "type": "string"
+          },
+          "curiosidade": {
+            "type": "string"
+          },
+          "relacoes": {
+            "type": "string"
+          },
+          "relevancia": {
+            "type": "string"
+          },
+          "subtitulo": {
+            "type": "string",
+            "description": "Linha de destaque abaixo do título"
+          },
+          "estrutura": {
+            "type": "string",
+            "description": "Identificação da estrutura (aparece no topo do painel)"
+          },
+          "rotulo": {
+            "type": "string",
+            "description": "Texto curto exibido no modo Identificação (padrão: nome)"
+          },
+          "analogia": {
+            "type": "string",
+            "description": "Analogia didática"
+          },
+          "mensagem": {
+            "type": "string",
+            "description": "Mensagem principal, em destaque"
+          },
+          "pergunta": {
+            "type": "string",
+            "description": "Pergunta provocativa (\"Para pensar\")"
+          },
+          "termos": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Termos científicos fundamentais"
+          },
+          "lado_rotulo": {
+            "enum": [
+              "direita",
+              "esquerda"
+            ],
+            "description": "Lado do rótulo em relação ao marcador"
+          }
         }
       }
     },
-    "referencias": { "type": "array", "items": { "anyOf": [{ "type": "string" }, { "type": "object", "required": ["texto"], "properties": { "texto": { "type": "string" }, "url": { "type": "string" } } }] } },
-    "validacao": { "type": "object", "required": ["status"], "properties": { "status": { "enum": ["validado", "pendente", "em_revisao", "nao_aplicavel"] }, "revisor": { "type": "string" }, "data": { "type": "string" }, "observacao": { "type": "string" } } },
-    "extensoes": { "type": "object", "description": "Reservado para recursos futuros (animações, áudio, cortes, questionários, trilhas)." }
+    "referencias": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "object",
+            "required": [
+              "texto"
+            ],
+            "properties": {
+              "texto": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "validado",
+            "pendente",
+            "em_revisao",
+            "nao_aplicavel"
+          ]
+        },
+        "revisor": {
+          "type": "string"
+        },
+        "data": {
+          "type": "string"
+        },
+        "observacao": {
+          "type": "string"
+        }
+      }
+    },
+    "extensoes": {
+      "type": "object",
+      "description": "Reservado para recursos futuros (animações, áudio, cortes, questionários, trilhas)."
+    },
+    "modo_inicial": {
+      "enum": [
+        "exploracao",
+        "identificacao",
+        "aprendizagem"
+      ],
+      "description": "Modo em que o visualizador abre (padrão: identificacao)"
+    },
+    "legenda_cores": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "cor",
+          "nome"
+        ],
+        "properties": {
+          "cor": {
+            "type": "string"
+          },
+          "nome": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Legenda exibida no painel lateral"
+    }
   }
 }

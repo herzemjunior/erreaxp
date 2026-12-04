@@ -191,12 +191,15 @@ function renderLateral() {
     ${obj.variantes.length > 1 ? `<section><h2>Versão do modelo</h2>
       <select class="variant" id="variante" aria-label="Versão do modelo">${obj.variantes.map((v) => `<option value="${esc(v.id)}" ${v === variante ? 'selected' : ''}>${esc(v.nome)}</option>`).join('')}</select></section>` : ''}
 
+    ${Array.isArray(obj.legenda_cores) && obj.legenda_cores.length ? `<section><h2>Cores da versão estrutural</h2><ul class="legenda">${obj.legenda_cores.map((c) => `<li><i style="background:${esc(c.cor)}"></i>${esc(c.nome)}</li>`).join('')}</ul></section>` : ''}
+
     <section id="sec-estruturas" hidden><h2>Estruturas identificadas</h2><ul class="structures" id="estruturas"></ul></section>
 
     ${ped.resumo || ped.objetivos?.length ? `<section><h2>Aprendizagem</h2>
       ${ped.resumo ? `<p>${esc(ped.resumo)}</p>` : ''}
       ${ped.objetivos?.length ? `<p style="margin-bottom:6px;color:var(--text)">Objetivos</p><ul>${ped.objetivos.map((o) => `<li>${esc(o)}</li>`).join('')}</ul>` : ''}
-      ${ped.publico ? `<p style="font-size:13px;color:var(--text-3)">Público: ${esc(ped.publico)}</p>` : ''}</section>` : ''}
+      ${ped.publico ? `<p style="font-size:13px;color:var(--text-3)">Público: ${esc(ped.publico)}</p>` : ''}
+      ${ped.sugestao_uso ? `<p style="font-size:13px;color:var(--text-3)">${esc(ped.sugestao_uso)}</p>` : ''}</section>` : ''}
 
     <section><h2>Realidade aumentada</h2>
       <p>Toque em <b>Ver em realidade aumentada</b> para posicionar o objeto no seu ambiente. Funciona no Chrome (Android, com ARCore) e no Safari (iPhone e iPad).</p>
@@ -319,7 +322,7 @@ async function iniciar() {
   }
   renderLateral();
   criarModelViewer();
-  definirModo(obj.anotacoes.length ? (params.get('modo') || 'identificacao') : 'exploracao');
+  definirModo(obj.anotacoes.length ? (params.get('modo') || obj.modo_inicial || 'identificacao') : 'exploracao');
 
   // Se a biblioteca do visualizador não carregar (ex.: sem internet), avisa em vez de ficar em branco.
   setTimeout(() => {

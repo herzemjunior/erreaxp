@@ -1,0 +1,315 @@
+{
+  "schema": "erreaxp/objeto@1",
+  "id": "anticorpo-igg",
+  "nome": "Anticorpo IgG — Estrutura e função",
+  "subtitulo": "Superfície molecular de uma IgG1 intacta (PDB 1IGY)",
+  "categoria": "Imunologia",
+  "descricao": "Explore um anticorpo IgG construído a partir de coordenadas cristalográficas reais e descubra como as porções Fab reconhecem o alvo e a porção Fc orienta a resposta imune.",
+  "tags": [
+    "anticorpo",
+    "imunoglobulina",
+    "IgG",
+    "Fab",
+    "Fc",
+    "dobradiça",
+    "CDR",
+    "parátopo",
+    "epítopo",
+    "região variável",
+    "isotipos",
+    "PDB 1IGY"
+  ],
+  "tipo_representacao": "fora_de_escala",
+  "observacao_escala": "Representação molecular didática ampliada cerca de 23 milhões de vezes (30 cm de altura ≈ 13 nm). A forma vem das coordenadas experimentais da estrutura PDB 1IGY (IgG1 de camundongo, difração de raios X, 3,2 Å); as cores são didáticas. Como a dobradiça é flexível, outras moléculas de IgG podem apresentar ângulos diferentes entre os braços.",
+  "versao": "1.0.0",
+  "autor": "Prof. Herzem Junior (conteúdo pedagógico)",
+  "producao": "Superfície molecular calculada por IA (Claude) a partir das coordenadas atômicas da PDB 1IGY: fusão suave de esferas de van der Waals, marching cubes, simplificação quádrica e sombreamento de oclusão ambiente. Script reprodutível em source.py.",
+  "data": "2026-12",
+  "licenca": "Coordenadas atômicas: PDB 1IGY (dados do wwPDB, domínio público CC0). Modelo e textos: Prof. Herzem Junior.",
+  "modo_inicial": "exploracao",
+  "arquivos": {
+    "glb": "model.glb",
+    "preview": "preview.webp",
+    "usdz": null,
+    "stl": null,
+    "educacional_glb": "model-educacional.glb",
+    "fonte": "source.py"
+  },
+  "variantes": [
+    {
+      "id": "molecular",
+      "nome": "Molecular — superfície violeta",
+      "glb": "model.glb"
+    },
+    {
+      "id": "estrutural",
+      "nome": "Estrutural — cadeias e regiões coloridas",
+      "glb": "model-estrutural.glb"
+    },
+    {
+      "id": "educacional",
+      "nome": "Didática — números e rótulos em 3D",
+      "glb": "model-educacional.glb"
+    }
+  ],
+  "legenda_cores": [
+    {
+      "cor": "#9475e6",
+      "nome": "Cadeias pesadas"
+    },
+    {
+      "cor": "#8cc7f2",
+      "nome": "Cadeias leves"
+    },
+    {
+      "cor": "#e3bd66",
+      "nome": "Sítios de ligação ao antígeno (CDRs)"
+    },
+    {
+      "cor": "#ccb3f7",
+      "nome": "Região de dobradiça"
+    },
+    {
+      "cor": "#a8a3b8",
+      "nome": "Açúcares (N-glicanos) do Fc"
+    }
+  ],
+  "dimensoes_m": {
+    "largura": 0.3464,
+    "altura": 0.3,
+    "profundidade": 0.1639
+  },
+  "camera": {
+    "orbita": "0deg 82deg 135%",
+    "alvo": "auto auto auto",
+    "campo_visao": "auto",
+    "rotacao_automatica": true,
+    "orbita_maxima": "auto auto 180%"
+  },
+  "iluminacao": {
+    "ambiente": "neutral",
+    "exposicao": 1.0,
+    "sombra": 0.9,
+    "suavidade_sombra": 1
+  },
+  "ra": {
+    "modos": "webxr scene-viewer quick-look",
+    "escala": "auto",
+    "posicionamento": "floor"
+  },
+  "pedagogia": {
+    "resumo": "A porção Fab reconhece o alvo. A porção Fc ajuda a determinar o que acontecerá depois desse reconhecimento.",
+    "objetivos": [
+      "Reconhecer que a IgG possui duas cadeias pesadas e duas cadeias leves.",
+      "Identificar as duas porções Fab, a porção Fc e a região de dobradiça.",
+      "Relacionar as extremidades dos Fab ao reconhecimento específico do antígeno: dois sítios de ligação por molécula.",
+      "Explicar por que as regiões variáveis determinam a especificidade.",
+      "Relacionar a região Fc às funções efetoras e às classes de imunoglobulinas."
+    ],
+    "publico": "Ensino médio, técnico e superior.",
+    "sugestao_uso": "Comece no modo Exploração, depois ative Identificação e, por fim, Aprendizagem. A versão Estrutural mostra as cadeias; a Didática leva números e rótulos para dentro da realidade aumentada."
+  },
+  "anotacoes": [
+    {
+      "id": "antigeno",
+      "variantes": [
+        "molecular",
+        "estrutural"
+      ],
+      "nome": "Reconhecimento do antígeno",
+      "subtitulo": "A especificidade da ligação",
+      "estrutura": "Fab · alças CDR (VH e VL)",
+      "rotulo": "Fab · Sítio de ligação ao antígeno",
+      "posicao": [
+        -0.1695,
+        0.2107,
+        0.0202
+      ],
+      "normal": [
+        -0.444,
+        0.064,
+        0.894
+      ],
+      "resumo": "Extremidade do braço Fab onde fica o sítio de ligação ao antígeno.",
+      "explicacao": "Nesta extremidade, seis alças das regiões variáveis — três da cadeia pesada e três da cadeia leve, chamadas CDRs (em dourado na versão estrutural) — formam o parátopo, o sítio que reconhece o antígeno.\n\nO parátopo interage com uma pequena região do antígeno, o epítopo. A ligação depende da complementaridade de forma e de propriedades químicas; por isso, um anticorpo não reconhece qualquer patógeno.",
+      "analogia": "Como uma chave que se encaixa em uma fechadura específica. É uma simplificação: as moléculas são flexíveis e a ligação envolve várias interações químicas fracas.",
+      "mensagem": "O anticorpo reconhece uma região específica do antígeno.",
+      "termos": [
+        "Antígeno",
+        "Epítopo",
+        "Parátopo",
+        "Especificidade"
+      ],
+      "pergunta": "Por que um anticorpo produzido contra determinado antígeno pode não reconhecer outro antígeno?",
+      "lado_rotulo": "esquerda"
+    },
+    {
+      "id": "bivalencia",
+      "variantes": [
+        "molecular",
+        "estrutural"
+      ],
+      "nome": "Dois sítios de ligação",
+      "subtitulo": "A vantagem da bivalência",
+      "estrutura": "Fab · alças CDR (VH e VL)",
+      "rotulo": "Fab · Segundo sítio de ligação ao antígeno",
+      "posicao": [
+        0.1288,
+        0.2922,
+        0.0396
+      ],
+      "normal": [
+        0.33,
+        0.412,
+        0.849
+      ],
+      "resumo": "O segundo braço Fab tem outro sítio de ligação, com a mesma especificidade.",
+      "explicacao": "Cada braço possui um sítio de ligação. Em uma IgG convencional, os dois são idênticos e reconhecem o mesmo epítopo: isso é a bivalência.\n\nQuando os antígenos estão próximos o bastante, o anticorpo pode ligar-se a dois ao mesmo tempo. A força de cada ligação isolada (afinidade) não muda, mas a força total da interação (avidez) aumenta, e anticorpos podem formar pontes entre partículas, favorecendo a aglutinação.",
+      "analogia": "Como segurar dois objetos iguais usando as duas mãos: o anticorpo tem dois braços capazes de reconhecer o mesmo tipo de alvo.",
+      "mensagem": "Uma IgG convencional possui dois sítios de ligação com a mesma especificidade.",
+      "termos": [
+        "Bivalência",
+        "Afinidade",
+        "Avidez",
+        "Aglutinação"
+      ],
+      "pergunta": "Qual seria a vantagem de possuir dois sítios de ligação em vez de apenas um?"
+    },
+    {
+      "id": "regiao-variavel",
+      "variantes": [
+        "molecular",
+        "estrutural"
+      ],
+      "nome": "Região variável",
+      "subtitulo": "Por que existem anticorpos diferentes?",
+      "estrutura": "Fab · domínios variáveis VH e VL",
+      "rotulo": "Fab · Região variável — especificidade",
+      "posicao": [
+        -0.1067,
+        0.2207,
+        0.054
+      ],
+      "normal": [
+        0.012,
+        -0.279,
+        0.96
+      ],
+      "resumo": "Os domínios VH e VL formam juntos a parte do anticorpo que varia de um clone para outro.",
+      "explicacao": "A sequência de aminoácidos desta região muda de um anticorpo para outro. As regiões variáveis da cadeia pesada (VH) e da cadeia leve (VL) formam juntas o sítio de ligação.\n\nA recombinação dos segmentos gênicos V(D)J, a combinação de cadeias pesadas e leves e as mutações somáticas geram uma enorme diversidade de sítios. Por isso, anticorpos contra alvos diferentes têm a mesma organização geral, mas extremidades de reconhecimento diferentes.",
+      "analogia": "Várias chaves feitas a partir do mesmo modelo: o formato geral é igual, mas os detalhes da ponta permitem que cada uma abra uma fechadura diferente.",
+      "mensagem": "A região variável determina grande parte da especificidade do anticorpo.",
+      "termos": [
+        "Região variável",
+        "Cadeia pesada",
+        "Cadeia leve",
+        "Diversidade de anticorpos",
+        "Especificidade antigênica"
+      ],
+      "pergunta": "Como nosso sistema imunológico consegue reconhecer uma quantidade tão grande de antígenos diferentes?"
+    },
+    {
+      "id": "fc-efetora",
+      "variantes": [
+        "molecular",
+        "estrutural"
+      ],
+      "nome": "O sinalizador do sistema imune",
+      "subtitulo": "Funções efetoras da região Fc",
+      "estrutura": "Fc · domínios CH2 (cadeias pesadas)",
+      "rotulo": "Fc — comunicação imunológica",
+      "posicao": [
+        0.0527,
+        0.1057,
+        0.0473
+      ],
+      "normal": [
+        0.219,
+        0.036,
+        0.975
+      ],
+      "resumo": "Parte superior do Fc, formada pelos domínios CH2 das duas cadeias pesadas.",
+      "explicacao": "Depois que os Fab reconhecem o antígeno, a região Fc permite que o anticorpo converse com o restante do sistema imune. Macrófagos, neutrófilos e células NK têm receptores para Fc (FcγR).\n\nCom a IgG ligada ao alvo, essas interações favorecem a fagocitose (opsonização) e a destruição de células-alvo por células NK (ADCC). Algumas subclasses de IgG também ativam a via clássica do complemento, que se liga à região CH2. Os açúcares entre os dois CH2 (cinza na versão estrutural) influenciam essas interações.",
+      "analogia": "O anticorpo cola uma etiqueta no invasor: o Fab prende a etiqueta ao alvo e o Fc deixa um sinal que outras células de defesa conseguem ler.",
+      "mensagem": "A região Fc conecta o reconhecimento do antígeno aos mecanismos efetores do sistema imune.",
+      "termos": [
+        "Receptores Fc",
+        "Opsonização",
+        "Fagocitose",
+        "ADCC",
+        "Sistema complemento"
+      ],
+      "pergunta": "Como um macrófago pode reconhecer uma bactéria que está recoberta por anticorpos?"
+    },
+    {
+      "id": "classes",
+      "variantes": [
+        "molecular",
+        "estrutural"
+      ],
+      "nome": "Diferentes anticorpos, diferentes funções",
+      "subtitulo": "As classes de imunoglobulinas",
+      "estrutura": "Fc · domínios CH3 (cadeias pesadas)",
+      "rotulo": "Fc — classes de imunoglobulinas",
+      "posicao": [
+        -0.0101,
+        0.0572,
+        0.0739
+      ],
+      "normal": [
+        0.175,
+        -0.121,
+        0.977
+      ],
+      "resumo": "A região constante da cadeia pesada define a classe (isotipo) do anticorpo.",
+      "explicacao": "Diferenças na região constante da cadeia pesada definem as classes IgG, IgM, IgA, IgE e IgD. Elas não são idênticas: IgM e IgE têm um domínio constante a mais e não têm dobradiça; a IgM secretada forma pentâmeros e a IgA das mucosas forma dímeros.\n\nIgG: neutralização, opsonização e defesa sistêmica.\nIgM: respostas iniciais e forte ativação do complemento.\nIgA: proteção de mucosas e secreções.\nIgE: hipersensibilidade imediata e defesa contra helmintos.\nIgD: receptor de antígeno de linfócitos B maduros não ativados.\n\nNa troca de classe, o linfócito B mantém a mesma região variável (mesma especificidade) e passa a produzir outra região constante, com outras funções.",
+      "analogia": "Uma ferramenta que sempre reconhece o mesmo alvo, mas pode receber módulos de comunicação diferentes: o reconhecimento continua igual, a resposta muda.",
+      "mensagem": "A Fab reconhece o alvo; a Fc influencia a resposta imunológica.",
+      "termos": [
+        "Região constante",
+        "Isotipo",
+        "Classe de imunoglobulina",
+        "Troca de classe",
+        "Função efetora"
+      ],
+      "pergunta": "Dois anticorpos podem reconhecer o mesmo antígeno e, ainda assim, desencadear respostas imunológicas diferentes?"
+    }
+  ],
+  "referencias": [
+    {
+      "texto": "Harris, L. J.; Skaletsky, E.; McPherson, A. Crystallographic structure of an intact IgG1 monoclonal antibody. Journal of Molecular Biology, v. 275, p. 861, 1998. (PDB 1IGY)",
+      "url": "https://doi.org/10.1006/jmbi.1997.1508"
+    },
+    {
+      "texto": "RCSB Protein Data Bank. Entrada 1IGY — Structure of immunoglobulin.",
+      "url": "https://www.rcsb.org/structure/1IGY"
+    },
+    {
+      "texto": "Berman, H. M. et al. The Protein Data Bank. Nucleic Acids Research, v. 28, n. 1, p. 235–242, 2000.",
+      "url": "https://doi.org/10.1093/nar/28.1.235"
+    },
+    {
+      "texto": "Murphy, K.; Weaver, C.; Berg, L. Janeway's Immunobiology. 10. ed. New York: W. W. Norton, 2022."
+    },
+    {
+      "texto": "Abbas, A. K.; Lichtman, A. H.; Pillai, S. Imunologia celular e molecular. Rio de Janeiro: Elsevier (edição mais recente disponível)."
+    },
+    {
+      "texto": "Vidarsson, G.; Dekkers, G.; Rispens, T. IgG subclasses and allotypes: from structure to effector functions. Frontiers in Immunology, v. 5, art. 520, 2014.",
+      "url": "https://doi.org/10.3389/fimmu.2014.00520"
+    },
+    {
+      "texto": "Kabat, E. A. et al. Sequences of Proteins of Immunological Interest. 5. ed. NIH Publication 91-3242, 1991. (numeração das CDRs)"
+    },
+    {
+      "texto": "Chothia, C.; Lesk, A. M. Canonical structures for the hypervariable regions of immunoglobulins. Journal of Molecular Biology, v. 196, p. 901–917, 1987.",
+      "url": "https://doi.org/10.1016/0022-2836(87)90412-8"
+    }
+  ],
+  "validacao": {
+    "status": "pendente",
+    "revisor": "",
+    "data": "",
+    "observacao": "Textos e regiões preparados com auxílio de IA; requerem revisão do especialista antes da publicação definitiva."
+  }
+}

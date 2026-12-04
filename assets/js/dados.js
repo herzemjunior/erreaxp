@@ -1,7 +1,7 @@
 // ERREAXP · camada de dados (catálogo + metadata.json de cada objeto).
 // Tudo é estático: funciona no GitHub Pages, no Netlify ou em qualquer servidor de arquivos.
 
-export const VERSAO = '2.0.0';
+export const VERSAO = '2.1.0';
 
 // Raiz do site calculada a partir deste arquivo (assets/js/dados.js → ../../).
 // Assim os endereços ficam corretos em https://usuario.github.io/erreaxp/ e em https://site.netlify.app/.

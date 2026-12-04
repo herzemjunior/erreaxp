@@ -62,6 +62,8 @@ Modelo comentado em [`modelos/_modelo/metadata.json`](../modelos/_modelo/metadat
 - **`tipo_representacao`**: `realista`, `esquematico`, `simplificado`, `ilustrativo`, `fora_de_escala`, `objeto_demonstrativo`. Aparece como selo no card e no visualizador.
 - **`validacao.status`**: `pendente` exibe um aviso de “conteúdo sem validação por especialista”; troque para `validado` e preencha `revisor` e `data` após a revisão.
 - **`anotacoes`**: cada item tem `id`, `nome`, `posicao` `[x,y,z]` em metros, `normal`, e os textos (`resumo`, `funcao`, `caracteristicas`, `explicacao`, `curiosidade`, `relacoes`, `relevancia`). O campo opcional `variantes: ["id"]` restringe o ponto a uma versão do modelo.
+- **Campos pedagógicos opcionais das anotações (v2.1)**: `subtitulo`, `estrutura`, `rotulo` (texto curto do modo Identificação), `analogia`, `mensagem` (em destaque), `termos` (lista) e `pergunta` (“Para pensar”). `lado_rotulo: "esquerda"` evita rótulos sobrepostos.
+- **`modo_inicial`**: `exploracao`, `identificacao` ou `aprendizagem`. **`legenda_cores`**: lista `{cor, nome}` exibida no painel lateral.
 - **`variantes`**: versões alternáveis do mesmo objeto (ex.: limpa e didática). O `educacional_glb` é acrescentado automaticamente como variante “Versão didática”.
 - **`camera.orbita`**: ângulo inicial, no formato do Model Viewer (`"20deg 80deg auto"`).
 - **`demonstracao: true`**: card identificado como DEMONSTRAÇÃO, sem botões de 3D/RA — use apenas para itens planejados que ainda não têm modelo real.

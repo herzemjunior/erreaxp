@@ -7,6 +7,7 @@ export const CAMPOS = [
   ['funcao', 'Função'],
   ['caracteristicas', 'Características'],
   ['explicacao', 'Explicação científica'],
+  ['analogia', 'Analogia'],
   ['curiosidade', 'Curiosidade'],
   ['relacoes', 'Relação com outras estruturas'],
   ['relevancia', 'Relevância clínica ou biológica'],
@@ -35,14 +36,14 @@ export class Anotacoes {
     lista.forEach((a, i) => {
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'hotspot';
+      b.className = 'hotspot' + (a.lado_rotulo === 'esquerda' ? ' rotulo-esq' : '');
       b.slot = `hotspot-${a.id}`;
       b.dataset.id = a.id;
       b.dataset.position = vec(a.posicao, '0m 0m 0m');
       if (a.normal) b.dataset.normal = vec(a.normal, null, '');
       b.dataset.visibilityAttribute = 'visible'; // Model Viewer marca data-visible quando o ponto está de frente
       b.setAttribute('aria-label', a.nome);
-      b.innerHTML = `<span class="pin">${i + 1}</span><span class="label">${esc(a.nome)}</span>`;
+      b.innerHTML = `<span class="pin">${i + 1}</span><span class="label">${esc(a.rotulo || a.nome)}</span>`;
       b.addEventListener('click', (e) => { e.stopPropagation(); this.selecionar(a.id); });
       this.mv.appendChild(b);
     });
@@ -67,14 +68,25 @@ export class Anotacoes {
   mostrar(a) {
     const completo = this.modo === 'aprendizagem';
     const n = this.lista.indexOf(a) + 1;
-    const campos = completo ? CAMPOS.filter(([k]) => a[k]).map(([k, r]) => `<dt>${r}</dt><dd>${esc(a[k])}</dd>`).join('') : '';
+    // Texto com parágrafos separados por linha em branco.
+    const par = (t) => esc(t).split(/\n\s*\n/).join('</p><p>');
+    const campos = completo ? CAMPOS.filter(([k]) => a[k]).map(([k, r]) => `<dt>${r}</dt><dd><p>${par(a[k])}</p></dd>`).join('') : '';
+    const extras = completo ? [
+      a.mensagem ? `<div class="mensagem"><span>Mensagem principal</span>${esc(a.mensagem)}</div>` : '',
+      Array.isArray(a.termos) && a.termos.length ? `<div class="termos" aria-label="Termos-chave">${a.termos.map((t) => `<span>${esc(t)}</span>`).join('')}</div>` : '',
+      a.pergunta ? `<div class="pergunta"><span>Para pensar</span>${esc(a.pergunta)}</div>` : '',
+    ].join('') : '';
+    const temMais = CAMPOS.some(([k]) => a[k]) || a.mensagem || a.pergunta;
     this.painel.innerHTML = `
       <button class="btn btn-ghost btn-icon btn-sm close" type="button" data-fechar-info aria-label="Fechar">${ICON.fechar}</button>
-      <div class="eyebrow" style="font-size:10.5px">Estrutura ${n} de ${this.lista.length}</div>
+      <div class="eyebrow" style="font-size:10.5px">Ponto ${n} de ${this.lista.length}${a.estrutura ? ` · ${esc(a.estrutura)}` : ''}</div>
       <h3 id="info-titulo">${esc(a.nome)}</h3>
+      ${a.subtitulo ? `<p class="sub-info">${esc(a.subtitulo)}</p>` : ''}
       ${a.resumo ? `<p class="lead">${esc(a.resumo)}</p>` : ''}
       ${campos ? `<dl>${campos}</dl>` : ''}
-      ${!completo && CAMPOS.some(([k]) => a[k]) ? '<p style="font-size:12px;color:var(--text-3);margin:8px 0 0">Ative o modo Aprendizagem para ver a explicação completa.</p>' : ''}`;
+      ${extras}
+      ${!completo && temMais ? '<p style="font-size:12px;color:var(--text-3);margin:8px 0 0">Ative o modo Aprendizagem para ver a explicação completa.</p>' : ''}`;
+    this.painel.scrollTop = 0;
     this.painel.hidden = false;
   }
 
