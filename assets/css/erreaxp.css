@@ -389,3 +389,14 @@ model-viewer {
 .hotspot .label { position: absolute; left: calc(var(--size) + 8px); top: 50%; transform: translateY(-50%); }
 .hotspot.rotulo-esq .label { left: auto; right: calc(var(--size) + 8px); }
 .stage:has(.info-card:not([hidden])) .stage-status { display: none; }
+
+/* Legenda das animações (v2.2) */
+.legenda-anim {
+  position: absolute; left: 50%; bottom: 92px; transform: translateX(-50%); z-index: 4;
+  width: max-content; max-width: min(560px, calc(100% - 140px)); text-align: center;
+  padding: 10px 16px; border-radius: 14px; font: 600 14px/1.4 var(--font); color: var(--text);
+  background: rgba(10,11,13,.78); border: 1px solid var(--line-strong);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); pointer-events: none;
+}
+@media (max-width: 560px) { .legenda-anim { max-width: calc(100% - 96px); font-size: 13px; bottom: 90px; } }
+.tem-animacao .stage-status { display: none; }

@@ -65,7 +65,11 @@ function criarModelViewer() {
   const iosSrc = variante.usdz || obj.arquivos.usdz;
   if (iosSrc) at['ios-src'] = iosSrc;
   if (!reduzMovimento && c.rotacao_automatica !== false) at['auto-rotate'] = '';
-  Object.entries(at).forEach(([k, v]) => v !== '' || ['camera-controls', 'ar', 'auto-rotate'].includes(k) ? mv.setAttribute(k, v) : null);
+  if (obj.animacao) {
+    at.autoplay = '';
+    if (obj.animacao.nome) at['animation-name'] = obj.animacao.nome;
+  }
+  Object.entries(at).forEach(([k, v]) => v !== '' || ['camera-controls', 'ar', 'auto-rotate', 'autoplay'].includes(k) ? mv.setAttribute(k, v) : null);
   // Oculta o botão e a barra padrão — o ERREAXP usa os próprios.
   mv.innerHTML = '<span slot="ar-button" style="display:none"></span><span slot="progress-bar"></span>';
   stage.prepend(mv);
@@ -111,6 +115,7 @@ function criarModelViewer() {
     if (!e.target.closest('.hotspot')) anot?.limpar();
   });
 
+  if (obj.animacao) prepararAnimacao();
   anot = new Anotacoes(mv, $('#info'), { aoSelecionar: marcarNaLista });
   mv.addEventListener('erreaxp-rotacao', (e) => $('#btn-girar').setAttribute('aria-pressed', String(e.detail)));
   montarAnotacoes();
@@ -133,6 +138,49 @@ function trocarVariante(id) {
   if (ios) mv.setAttribute('ios-src', ios); else mv.removeAttribute('ios-src');
   montarAnotacoes();
   status('Carregando versão do modelo…');
+}
+
+/* ---------------- Animação (metadata "animacao") ---------------- */
+function prepararAnimacao() {
+  const etapas = (obj.animacao.etapas || []).slice().sort((a, b) => a.inicio - b.inicio);
+  // A legenda fica dentro do <model-viewer> para acompanhar a tela cheia e a RA em WebXR.
+  stage.classList.add('tem-animacao');
+  const leg = document.createElement('div');
+  leg.className = 'legenda-anim';
+  leg.setAttribute('aria-live', 'polite');
+  mv.appendChild(leg);
+  const btn = document.createElement('button');
+  btn.className = 'btn btn-icon'; btn.type = 'button'; btn.id = 'btn-anim';
+  btn.setAttribute('aria-pressed', 'true'); btn.title = 'Pausar ou continuar a animação';
+  btn.setAttribute('aria-label', 'Pausar ou continuar a animação');
+  const icone = () => { btn.innerHTML = mv.paused ? ICON.play : ICON.pausa; btn.setAttribute('aria-pressed', String(!mv.paused)); };
+  btn.addEventListener('click', () => { mv.paused ? mv.play() : mv.pause(); icone(); });
+  document.querySelector('.stage-tools').prepend(btn);
+  icone();
+  mv.addEventListener('play', icone); mv.addEventListener('pause', icone);
+  let atual = -1;
+  const passo = () => {
+    if (etapas.length && mv.loaded) {
+      const t = mv.currentTime;
+      let i = -1;
+      etapas.forEach((e, k) => { if (t >= e.inicio) i = k; });
+      if (i !== atual) {
+        atual = i;
+        leg.textContent = i >= 0 ? etapas[i].texto : '';
+        leg.hidden = i < 0;
+        document.querySelectorAll('#etapas button').forEach((b, k) => b.classList.toggle('active', k === i));
+      }
+    }
+    requestAnimationFrame(passo);
+  };
+  requestAnimationFrame(passo);
+}
+
+function irParaEtapa(k) {
+  const e = (obj.animacao.etapas || [])[k];
+  if (!e || !mv) return;
+  mv.currentTime = e.inicio + 0.01;
+  if (mv.paused) mv.play();
 }
 
 /* ---------------- Realidade aumentada ---------------- */
@@ -193,6 +241,8 @@ function renderLateral() {
 
     ${Array.isArray(obj.legenda_cores) && obj.legenda_cores.length ? `<section><h2>Cores da versão estrutural</h2><ul class="legenda">${obj.legenda_cores.map((c) => `<li><i style="background:${esc(c.cor)}"></i>${esc(c.nome)}</li>`).join('')}</ul></section>` : ''}
 
+    ${obj.animacao?.etapas?.length ? `<section><h2>Etapas da animação</h2><ul class="structures" id="etapas">${obj.animacao.etapas.map((e, i) => `<li><button type="button" data-etapa="${i}"><span class="n">${i + 1}</span><span>${esc(e.titulo || e.texto)}${e.titulo ? `<small>${esc(e.texto)}</small>` : ''}</span></button></li>`).join('')}</ul></section>` : ''}
+
     <section id="sec-estruturas" hidden><h2>Estruturas identificadas</h2><ul class="structures" id="estruturas"></ul></section>
 
     ${ped.resumo || ped.objetivos?.length ? `<section><h2>Aprendizagem</h2>
@@ -228,6 +278,7 @@ function renderLateral() {
     <section style="border-bottom:0"><a class="btn btn-sm btn-ghost" href="./#biblioteca">${ICON.voltar} Voltar ao catálogo</a></section>`;
 
   $('#variante')?.addEventListener('change', (e) => trocarVariante(e.target.value));
+  $('#etapas')?.addEventListener('click', (e) => { const b = e.target.closest('[data-etapa]'); if (b) irParaEtapa(Number(b.dataset.etapa)); });
   $('#ver-guia').addEventListener('click', () => abrirGuia($('#guia-ra'), () => (carregado && mv.canActivateAR ? mv.activateAR() : iniciarRA())));
   desenharQR(urlObj, 160).then((c) => $('#qr-lateral').appendChild(c));
   $('#qr-lateral').addEventListener('click', () => abrirQR(obj, urlObj));

@@ -18,6 +18,8 @@ export const ICON = {
   copiar: s('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>'),
   imprimir: s('<path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v6H7z"/>'),
   info: s('<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/>'),
+  play: s('<path d="M8 5.5v13l10.5-6.5L8 5.5Z"/>'),
+  pausa: s('<path d="M8.5 5.5v13M15.5 5.5v13"/>'),
   mais: s('<path d="M12 5v14M5 12h14"/>'),
   alvo: s('<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>'),
 

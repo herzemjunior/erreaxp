@@ -1,0 +1,106 @@
+{
+  "schema": "erreaxp/objeto@1",
+  "id": "anticorpo-alarme",
+  "nome": "Anticorpo em ação — reconhecer e alertar",
+  "subtitulo": "Protótipo de realidade aumentada animada",
+  "categoria": "Imunologia",
+  "descricao": "Animação esquemática: um anticorpo IgG se liga a uma bactéria pelas porções Fab, e a porção Fc passa a sinalizar a presença do invasor às células de defesa.",
+  "tags": [
+    "animação",
+    "anticorpo",
+    "IgG",
+    "Fab",
+    "Fc",
+    "opsonização",
+    "fagócito",
+    "bactéria",
+    "epítopo"
+  ],
+  "tipo_representacao": "esquematico",
+  "observacao_escala": "Cena esquemática e fora de escala: uma bactéria real é centenas de vezes maior que um anticorpo, e o tempo foi desacelerado. As ondas são uma metáfora visual: a porção Fc não emite sinais. Ela é reconhecida pelos receptores Fc das células de defesa e pode ativar o sistema complemento, cujos fragmentos ajudam a atrair essas células.",
+  "versao": "0.1.0",
+  "autor": "Prof. Herzem Junior (roteiro)",
+  "producao": "Geometria e animação glTF geradas por IA (Claude) com script Python (source.py).",
+  "data": "2026-12",
+  "modo_inicial": "exploracao",
+  "arquivos": {
+    "glb": "model.glb",
+    "preview": "preview.webp",
+    "usdz": null,
+    "stl": null,
+    "educacional_glb": null,
+    "fonte": "source.py"
+  },
+  "dimensoes_m": {
+    "largura": 0.363,
+    "altura": 0.319,
+    "profundidade": 0.128
+  },
+  "camera": {
+    "orbita": "15deg 72deg 1.7m",
+    "alvo": "0m 0.19m 0m",
+    "campo_visao": "auto",
+    "orbita_maxima": "auto auto 3m",
+    "rotacao_automatica": false
+  },
+  "iluminacao": {
+    "ambiente": "neutral",
+    "exposicao": 1.0,
+    "sombra": 1,
+    "suavidade_sombra": 1
+  },
+  "ra": {
+    "modos": "webxr scene-viewer quick-look",
+    "escala": "auto",
+    "posicionamento": "floor"
+  },
+  "animacao": {
+    "nome": "Reconhecimento e alerta",
+    "duracao_s": 10,
+    "etapas": [
+      {
+        "inicio": 0,
+        "titulo": "Aproximação",
+        "texto": "1 · O anticorpo se aproxima da bactéria."
+      },
+      {
+        "inicio": 1.6,
+        "titulo": "Reconhecimento",
+        "texto": "2 · As porções Fab se encaixam em dois epítopos da bactéria."
+      },
+      {
+        "inicio": 3.1,
+        "titulo": "Alerta",
+        "texto": "3 · Com o anticorpo ligado, a porção Fc fica exposta e sinaliza o alvo."
+      },
+      {
+        "inicio": 4.6,
+        "titulo": "Convocação",
+        "texto": "4 · Células de defesa com receptores Fc são atraídas até o invasor marcado."
+      }
+    ]
+  },
+  "pedagogia": {
+    "resumo": "A porção Fab reconhece o alvo; a porção Fc, exposta depois da ligação, é o que as células de defesa reconhecem.",
+    "objetivos": [
+      "Relacionar a ligação dos Fab aos epítopos com a marcação do patógeno.",
+      "Compreender que a porção Fc exposta é reconhecida por células de defesa (opsonização)."
+    ],
+    "publico": "Ensino médio, técnico e superior.",
+    "sugestao_uso": "Coloque a cena sobre a mesa em realidade aumentada e peça aos estudantes que descrevam cada etapa antes de ler a legenda."
+  },
+  "anotacoes": [],
+  "referencias": [
+    {
+      "texto": "Murphy, K.; Weaver, C.; Berg, L. Janeway's Immunobiology. 10. ed. New York: W. W. Norton, 2022."
+    },
+    {
+      "texto": "Vidarsson, G.; Dekkers, G.; Rispens, T. IgG subclasses and allotypes: from structure to effector functions. Frontiers in Immunology, v. 5, art. 520, 2014.",
+      "url": "https://doi.org/10.3389/fimmu.2014.00520"
+    }
+  ],
+  "validacao": {
+    "status": "pendente",
+    "observacao": "Protótipo técnico de animação; roteiro e textos ainda não revisados."
+  }
+}
