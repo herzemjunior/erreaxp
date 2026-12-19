@@ -1,0 +1,36 @@
+{
+  "schema": "erreaxp/objeto@1",
+  "id": "anatomia-mao",
+  "tipo": "experiencia",
+  "url": "anatomy/mao/",
+  "nome": "Anatomia da mão — Raio X interativo",
+  "categoria": "Anatomia",
+  "descricao": "Explore os ossos da sua própria mão utilizando rastreamento por inteligência artificial, modelos tridimensionais e realidade aumentada.",
+  "tags": [
+    "anatomia",
+    "mão",
+    "ossos",
+    "carpo",
+    "metacarpo",
+    "falanges",
+    "raio x",
+    "rastreamento",
+    "MediaPipe",
+    "câmera",
+    "desafio"
+  ],
+  "usa_camera": true,
+  "tipo_representacao": "realista",
+  "versao": "1.0.0",
+  "autor": "Prof. Herzem Junior",
+  "producao": "Rastreamento MediaPipe Hand Landmarker; ossos BodyParts3D; aplicação ERREAXP Anatomy.",
+  "data": "2026-12",
+  "arquivos": {
+    "glb": null,
+    "preview": "preview.webp"
+  },
+  "validacao": {
+    "status": "pendente",
+    "observacao": "Simulação anatômica baseada em rastreamento; não é radiografia nem ferramenta diagnóstica."
+  }
+}

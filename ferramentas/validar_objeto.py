@@ -78,6 +78,18 @@ def validar(id_, no_catalogo):
 
     arq = m.get("arquivos") or {}
     demo = bool(m.get("demonstracao"))
+    if m.get("tipo") == "experiencia":
+        # Experiência interativa: página própria (ex.: anatomy/mao/), sem GLB obrigatório nesta pasta.
+        alvo = RAIZ / (m.get("url") or "")
+        if not m.get("url") or not ((alvo / "index.html").exists() or alvo.is_file()):
+            erros.append(f'experiência: endereço "{m.get("url")}" não encontrado no repositório')
+        for chave, caminho in arq.items():
+            if caminho and not (pasta / caminho).exists():
+                erros.append(f'arquivos.{chave}: "{caminho}" não encontrado')
+        if not no_catalogo:
+            alertas.append('o objeto não está listado em data/catalogo.json (não aparecerá no catálogo)')
+        print(f"   · experiência interativa → {m.get('url')}")
+        return erros, alertas
     for chave, caminho in arq.items():
         if caminho and not (pasta / caminho).exists():
             erros.append(f'arquivos.{chave}: "{caminho}" não encontrado')

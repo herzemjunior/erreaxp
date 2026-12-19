@@ -1,0 +1,145 @@
+/* ERREAXP Anatomy · Mão — usa as variáveis e componentes de ../../assets/css/erreaxp.css */
+html, body.anat { height: 100%; }
+body.anat { display: grid; grid-template-rows: auto 1fr auto; height: 100dvh; overflow: hidden; background: #050607; }
+
+.anat-topo { display: flex; align-items: center; gap: 8px; padding: max(8px, env(safe-area-inset-top)) 10px 8px; background: rgba(10,11,13,.86); border-bottom: 1px solid var(--line); z-index: 20; }
+.anat-marca { display: flex; align-items: baseline; gap: 8px; margin-right: auto; }
+.anat-marca b { letter-spacing: .26em; font-size: 13px; font-weight: 700; }
+.anat-marca span { font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: .14em; text-transform: uppercase; }
+.anat-status { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-2); padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line-strong); background: rgba(255,255,255,.03); white-space: nowrap; max-width: 46vw; overflow: hidden; text-overflow: ellipsis; }
+.anat-status i { width: 8px; height: 8px; border-radius: 50%; background: var(--text-3); flex: none; }
+.anat-status.ok i { background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+.anat-status.alerta i { background: var(--warn); }
+.anat-acoes { display: flex; gap: 2px; }
+
+.palco { position: relative; overflow: hidden; background: #000; touch-action: none; }
+.palco video, .palco canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.palco #cena { z-index: 2; }
+.espelhado { transform: scaleX(-1); }
+.palco video.filtro-raiox, .palco #congelado.filtro-raiox { filter: grayscale(.85) brightness(.55) contrast(1.15); }
+.palco.explorando video, .palco.explorando #congelado { visibility: hidden; }
+
+.rotulos { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.rotulo { position: absolute; transform: translate(-50%, -50%); font: 600 11.5px/1.2 var(--font); color: #fff; padding: 4px 9px; border-radius: 999px; background: rgba(10,11,13,.72); border: 1px solid var(--line-strong); white-space: nowrap; }
+.rotulo.grupo { font-size: 12.5px; border-color: currentColor; }
+.rotulo.art { font: 600 10px/1 var(--mono); padding: 3px 6px; background: rgba(143,224,212,.16); color: var(--accent); border-color: rgba(143,224,212,.4); }
+.rotulo.ponto { width: 8px; height: 8px; padding: 0; border-radius: 50%; background: var(--accent); border: 1.5px solid #fff; }
+
+.silhueta { position: absolute; left: 50%; top: 50%; width: min(58vw, 46vh); transform: translate(-50%, -50%); color: rgba(143,224,212,.55); z-index: 3; pointer-events: none; }
+.calib { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 4; display: flex; align-items: center; gap: 12px; padding: 10px 16px 10px 10px; border-radius: 16px; background: rgba(10,11,13,.82); border: 1px solid var(--line-strong); max-width: calc(100% - 24px); }
+.calib p { margin: 0; font-size: 13.5px; color: var(--text); }
+.calib-anel svg { width: 38px; height: 38px; transform: rotate(-90deg); display: block; }
+.calib-anel circle { fill: none; stroke-width: 4; stroke: var(--line-strong); }
+.calib-anel #calib-prog { stroke: var(--accent); stroke-dasharray: 106.8; stroke-dashoffset: 106.8; transition: stroke-dashoffset .2s; stroke-linecap: round; }
+
+.aviso { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 6; width: max-content; max-width: calc(100% - 24px); text-align: center; padding: 9px 16px; border-radius: 14px; font-size: 13.5px; font-weight: 600; background: rgba(10,11,13,.85); border: 1px solid var(--line-strong); color: var(--text); }
+.selo-simulacao { position: absolute; left: 10px; bottom: 8px; margin: 0; z-index: 4; font: 500 10.5px/1.3 var(--mono); letter-spacing: .02em; color: rgba(238,241,244,.62); pointer-events: none; text-shadow: 0 1px 3px #000; max-width: 60%; }
+
+.legenda-grupos { position: absolute; top: 56px; left: 10px; z-index: 5; display: flex; flex-direction: column; gap: 6px; }
+.legenda-grupos button { display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 12px 0 8px; border-radius: 999px; border: 1px solid var(--line-strong); background: rgba(10,11,13,.78); color: var(--text); font: 600 12px var(--font); cursor: pointer; }
+.legenda-grupos button i { width: 12px; height: 12px; border-radius: 4px; }
+.legenda-grupos button[aria-pressed="true"] { border-color: var(--accent); background: rgba(143,224,212,.16); }
+
+.anat-painel { position: absolute; right: 10px; top: 10px; z-index: 7; width: min(360px, calc(100% - 20px)); max-height: calc(100% - 20px); overflow: auto; padding: 16px; border-radius: 18px; background: rgba(17,19,23,.95); border: 1px solid var(--line-strong); box-shadow: var(--shadow); animation: pop .25s var(--ease); }
+.anat-painel h2 { margin: 0 36px 4px 0; font-size: 19px; letter-spacing: -.01em; }
+.anat-painel .alt { margin: 0 0 8px; font-size: 12.5px; color: var(--text-3); }
+.anat-painel dl { margin: 10px 0 0; display: grid; gap: 9px; }
+.anat-painel dt { font: 600 10.5px/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.anat-painel dd { margin: 2px 0 0; font-size: 13.5px; color: var(--text-2); }
+.anat-painel dd ul { margin: 0; padding-left: 18px; }
+.anat-painel .fechar { position: absolute; right: 8px; top: 8px; }
+.chip-grupo { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line-strong); }
+.chip-grupo i { width: 9px; height: 9px; border-radius: 3px; }
+.revisao { margin-top: 12px; }
+.revisao summary { cursor: pointer; font-size: 13px; color: var(--accent); }
+.revisao p { font-size: 13.5px; color: var(--text-2); margin: 6px 0 0; font-style: italic; }
+
+.desafio .pergunta { font-size: 18px; font-weight: 700; margin: 8px 0 10px; letter-spacing: -.01em; }
+.desafio .placar { display: flex; gap: 14px; font: 600 12px var(--mono); color: var(--text-3); }
+.desafio .placar b { color: var(--text); }
+.desafio .retorno { font-size: 13.5px; margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.04); }
+.desafio .retorno.acerto { background: rgba(95,224,140,.12); color: #bff3cf; }
+.desafio .retorno.erro { background: rgba(255,138,122,.1); color: #ffc9bf; }
+.desafio .niveis { display: grid; gap: 8px; margin-top: 10px; }
+.desafio .niveis button { text-align: left; justify-content: flex-start; height: auto; padding: 10px 14px; flex-direction: column; align-items: flex-start; gap: 2px; border-radius: 14px; }
+.desafio .niveis small { color: var(--text-3); font-weight: 500; }
+.desafio .linha { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+
+.barra-flutuante { position: absolute; left: 50%; bottom: 30px; transform: translateX(-50%); z-index: 6; display: flex; gap: 6px; padding: 6px; border-radius: 999px; background: rgba(10,11,13,.85); border: 1px solid var(--line-strong); max-width: calc(100% - 16px); overflow-x: auto; }
+.barra-flutuante [aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.lista-flutuante { position: absolute; right: 10px; bottom: 30px; z-index: 5; background: rgba(10,11,13,.85); }
+
+.intro { position: absolute; inset: 0; z-index: 10; display: grid; place-items: center; padding: 20px; overflow: auto;
+  background: radial-gradient(70% 60% at 50% 30%, rgba(143,224,212,.08), transparent 70%), #08090b; }
+.intro-caixa { max-width: 520px; }
+.intro h1 { font-size: clamp(30px, 7vw, 46px); line-height: 1.05; letter-spacing: -.03em; margin: 10px 0 12px; }
+.intro-lead { color: var(--text-2); margin: 0 0 14px; }
+.intro-passos { margin: 0 0 18px; padding: 0; list-style: none; counter-reset: p; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.intro-passos li { counter-increment: p; font-size: 13px; color: var(--text-2); padding: 8px 10px 8px 34px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); position: relative; }
+.intro-passos li::before { content: counter(p); position: absolute; left: 10px; top: 8px; width: 16px; height: 16px; border-radius: 50%; display: grid; place-items: center; font: 700 10px var(--mono); color: var(--accent-ink); background: var(--accent); }
+.intro-botoes { display: grid; gap: 8px; }
+.intro-nota { font-size: 12px; color: var(--text-3); margin: 14px 0 0; }
+.intro-erro { font-size: 13.5px; color: #ffd0c6; background: rgba(255,138,122,.1); border: 1px solid rgba(255,138,122,.3); padding: 10px 12px; border-radius: 12px; margin: 12px 0 0; }
+
+.anat-controles { padding: 6px 8px max(8px, env(safe-area-inset-bottom)); background: rgba(10,11,13,.92); border-top: 1px solid var(--line); z-index: 20; }
+.opacidade { display: flex; align-items: center; gap: 10px; font: 600 10.5px var(--mono); color: var(--text-3); letter-spacing: .08em; text-transform: uppercase; padding: 2px 6px 6px; }
+.opacidade input { flex: 1; accent-color: var(--accent); }
+.modos { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+.modos button { min-height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text-2); font: 600 12px var(--font); cursor: pointer; padding: 0 4px; }
+.modos button[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+.modos [data-acao="congelar"].ativo { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+.cfg h3 { font: 600 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--text-3); margin: 16px 0 6px; }
+.cfg h3:first-child { margin-top: 0; }
+.cfg .check { margin: 6px 0; }
+.cfg-linha { display: flex; flex-wrap: wrap; gap: 6px; }
+.cfg-nota { font-size: 12px; color: var(--text-3); }
+.cfg-nota a { color: var(--accent); }
+#lista-corpo h4 { font: 600 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; margin: 14px 0 6px; display: flex; align-items: center; gap: 8px; }
+#lista-corpo h4:first-child { margin-top: 0; }
+#lista-corpo h4 i { width: 10px; height: 10px; border-radius: 3px; }
+#lista-corpo .itens { display: flex; flex-wrap: wrap; gap: 6px; }
+#lista-corpo .itens button { min-height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--text); font: 500 12.5px var(--font); cursor: pointer; }
+
+@media (max-width: 560px) {
+  .anat-marca span { display: none; }
+  .modos button { font-size: 11px; min-height: 42px; }
+  .anat-painel { top: auto; bottom: 8px; right: 8px; left: 8px; width: auto; max-height: 58%; }
+  .desafio.anat-painel { top: 8px; bottom: auto; max-height: 48%; }
+  .intro-passos { grid-template-columns: 1fr; }
+  .legenda-grupos { top: 52px; }
+  .legenda-grupos button { font-size: 11px; min-height: 28px; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .anat-controles { padding-top: 2px; }
+  .opacidade { padding-bottom: 2px; }
+  .modos button { min-height: 34px; }
+}
+
+/* Ajustes de layout (telas estreitas) */
+.anat-topo { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; }
+.anat-status { justify-self: end; max-width: 100%; min-width: 0; }
+.anat-status span { overflow: hidden; text-overflow: ellipsis; }
+.modos { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.modos button { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.legenda-grupos button[aria-pressed="true"] { color: var(--accent); }
+.calib { bottom: 44px; }
+.barra-flutuante { bottom: 40px; flex-wrap: wrap; justify-content: center; border-radius: 18px; }
+@media (max-width: 560px) {
+  .anat-marca b { letter-spacing: .16em; font-size: 12px; }
+  .anat-status { font-size: 11px; padding: 5px 10px; }
+  .modos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .modos button { min-height: 38px; }
+  .barra-flutuante { width: calc(100% - 16px); }
+  .barra-flutuante .btn { flex: 1 1 auto; padding: 0 10px; font-size: 12px; }
+  .selo-simulacao { font-size: 9.5px; max-width: 75%; }
+  .calib p { font-size: 12.5px; }
+}
+/* O desafio fica à esquerda e compacto para não cobrir a mão */
+.desafio.anat-painel { right: auto; left: 10px; width: min(330px, calc(100% - 20px)); padding: 14px; }
+.desafio .pergunta { font-size: 16.5px; margin: 6px 0 8px; }
+@media (max-width: 560px) {
+  .desafio.anat-painel { left: 8px; right: 8px; width: auto; max-height: 36%; padding: 12px; }
+  .desafio .pergunta { font-size: 15px; }
+  .desafio .retorno { font-size: 12.5px; padding: 8px 10px; }
+}

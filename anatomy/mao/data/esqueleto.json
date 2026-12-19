@@ -1,0 +1,379 @@
+{
+ "versao": 1,
+ "unidade": "metro",
+ "referencial": "palma (direita): +X ulnar, +Y distal, +Z dorsal; esquerda: X espelhado",
+ "landmarks_referencia": {
+  "0": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "9": [
+   0.0,
+   0.09202,
+   0.0
+  ],
+  "5": [
+   -0.02,
+   0.09645,
+   -0.00144
+  ],
+  "13": [
+   0.0185,
+   0.08482,
+   0.00199
+  ],
+  "17": [
+   0.03497,
+   0.07583,
+   -0.00144
+  ],
+  "1": [
+   -0.01992,
+   0.02071,
+   -0.00907
+  ],
+  "2": [
+   -0.04219,
+   0.05949,
+   -0.02517
+  ],
+  "3": [
+   -0.04709,
+   0.08786,
+   -0.03128
+  ],
+  "4": [
+   -0.05041,
+   0.10888,
+   -0.03862
+  ],
+  "6": [
+   -0.02504,
+   0.13336,
+   -0.0111
+  ],
+  "7": [
+   -0.02764,
+   0.15247,
+   -0.02433
+  ],
+  "8": [
+   -0.02747,
+   0.16536,
+   -0.03678
+  ],
+  "10": [
+   0.00162,
+   0.13293,
+   -0.01537
+  ],
+  "11": [
+   0.00353,
+   0.15865,
+   -0.02715
+  ],
+  "12": [
+   0.00471,
+   0.17072,
+   -0.03979
+  ],
+  "14": [
+   0.02387,
+   0.12375,
+   -0.01156
+  ],
+  "15": [
+   0.02753,
+   0.1478,
+   -0.02647
+  ],
+  "16": [
+   0.0305,
+   0.15517,
+   -0.03923
+  ],
+  "18": [
+   0.04462,
+   0.10656,
+   -0.01127
+  ],
+  "19": [
+   0.0521,
+   0.12447,
+   -0.01929
+  ],
+  "20": [
+   0.05512,
+   0.13695,
+   -0.02733
+  ]
+ },
+ "comprimento_palma": 0.09202,
+ "largura_palma": 0.05871018054818092,
+ "ossos": {
+  "carpal_scaphoid": {
+   "grupo": "carpo",
+   "fma": "FMA24435",
+   "comprimento": null,
+   "folga": 0.0,
+   "cadeia": null
+  },
+  "carpal_lunate": {
+   "grupo": "carpo",
+   "fma": "FMA24437",
+   "comprimento": null,
+   "folga": 0.0,
+   "cadeia": null
+  },
+  "carpal_triquetrum": {
+   "grupo": "carpo",
+   "fma": "FMA24439",
+   "comprimento": null,
+   "folga": 0.0,
+   "cadeia": null
+  },
+  "carpal_pisiform": {
+   "grupo": "carpo",
+   "fma": "FMA24441",
+   "comprimento": null,
+   "folga": 0.0,
+   "cadeia": null
+  },
+  "carpal_trapezium": {
+   "grupo": "carpo",
+   "fma": "FMA24443",
+   "comprimento": null,
+   "folga": 0.0,
+   "cadeia": null
+  },
+  "carpal_trapezoid": {
+   "grupo": "carpo",
+   "fma": "FMA23725",
+   "comprimento": null,
+   "folga": 0.0,
+   "cadeia": null
+  },
+  "carpal_capitate": {
+   "grupo": "carpo",
+   "fma": "FMA24446",
+   "comprimento": null,
+   "folga": 0.0,
+   "cadeia": null
+  },
+  "carpal_hamate": {
+   "grupo": "carpo",
+   "fma": "FMA24448",
+   "comprimento": null,
+   "folga": 0.0,
+   "cadeia": null
+  },
+  "metacarpal_01": {
+   "grupo": "metacarpo",
+   "fma": "FMA24464",
+   "comprimento": 0.04751897964153841,
+   "folga": 0.0,
+   "cadeia": [
+    null,
+    1,
+    2
+   ]
+  },
+  "metacarpal_02": {
+   "grupo": "metacarpo",
+   "fma": "FMA24466",
+   "comprimento": 0.07109160337665643,
+   "folga": 0.0,
+   "cadeia": null
+  },
+  "metacarpal_03": {
+   "grupo": "metacarpo",
+   "fma": "FMA24468",
+   "comprimento": 0.0682815564441377,
+   "folga": 0.0,
+   "cadeia": null
+  },
+  "metacarpal_04": {
+   "grupo": "metacarpo",
+   "fma": "FMA24470",
+   "comprimento": 0.060769499811425216,
+   "folga": 0.0,
+   "cadeia": null
+  },
+  "metacarpal_05": {
+   "grupo": "metacarpo",
+   "fma": "FMA24472",
+   "comprimento": 0.05617037358347028,
+   "folga": 0.0,
+   "cadeia": null
+  },
+  "phalanx_proximal_thumb": {
+   "grupo": "falange_proximal",
+   "fma": "FMA24450",
+   "comprimento": 0.03056253433218936,
+   "folga": 0.002522369692413572,
+   "cadeia": [
+    "metacarpal_01",
+    2,
+    3
+   ]
+  },
+  "phalanx_proximal_index": {
+   "grupo": "falange_proximal",
+   "fma": "FMA24451",
+   "comprimento": 0.03991337271953223,
+   "folga": 0.0028242803086300293,
+   "cadeia": [
+    "metacarpal_02",
+    5,
+    6
+   ]
+  },
+  "phalanx_proximal_middle": {
+   "grupo": "falange_proximal",
+   "fma": "FMA24452",
+   "comprimento": 0.04459359887634594,
+   "folga": 0.0025472494148112332,
+   "cadeia": [
+    "metacarpal_03",
+    9,
+    10
+   ]
+  },
+  "phalanx_proximal_ring": {
+   "grupo": "falange_proximal",
+   "fma": "FMA24453",
+   "comprimento": 0.04175190756043845,
+   "folga": 0.004588610570873501,
+   "cadeia": [
+    "metacarpal_04",
+    13,
+    14
+   ]
+  },
+  "phalanx_proximal_little": {
+   "grupo": "falange_proximal",
+   "fma": "FMA24454",
+   "comprimento": 0.03396766585361776,
+   "folga": 0.0025457959627796754,
+   "cadeia": [
+    "metacarpal_05",
+    17,
+    18
+   ]
+  },
+  "phalanx_middle_index": {
+   "grupo": "falange_media",
+   "fma": "FMA24455",
+   "comprimento": 0.025002426232859365,
+   "folga": 0.001907079354704823,
+   "cadeia": [
+    "phalanx_proximal_index",
+    6,
+    7
+   ]
+  },
+  "phalanx_middle_middle": {
+   "grupo": "falange_media",
+   "fma": "FMA24456",
+   "comprimento": 0.030169929461154973,
+   "folga": 0.0018734162575087855,
+   "cadeia": [
+    "phalanx_proximal_middle",
+    10,
+    11
+   ]
+  },
+  "phalanx_middle_ring": {
+   "grupo": "falange_media",
+   "fma": "FMA24457",
+   "comprimento": 0.029695605747455993,
+   "folga": 0.0016760123103497487,
+   "cadeia": [
+    "phalanx_proximal_ring",
+    14,
+    15
+   ]
+  },
+  "phalanx_middle_little": {
+   "grupo": "falange_media",
+   "fma": "FMA24458",
+   "comprimento": 0.021864106936778538,
+   "folga": 0.000974965801586733,
+   "cadeia": [
+    "phalanx_proximal_little",
+    18,
+    19
+   ]
+  },
+  "phalanx_distal_thumb": {
+   "grupo": "falange_distal",
+   "fma": "FMA24459",
+   "comprimento": 0.024362576853587184,
+   "folga": 0.00288443060673675,
+   "cadeia": [
+    "phalanx_proximal_thumb",
+    3,
+    4
+   ]
+  },
+  "phalanx_distal_index": {
+   "grupo": "falange_distal",
+   "fma": "FMA24460",
+   "comprimento": 0.01881824136438858,
+   "folga": 0.0020284416043845183,
+   "cadeia": [
+    "phalanx_middle_index",
+    7,
+    8
+   ]
+  },
+  "phalanx_distal_middle": {
+   "grupo": "falange_distal",
+   "fma": "FMA24461",
+   "comprimento": 0.017904171581462004,
+   "folga": 0.001784280660875578,
+   "cadeia": [
+    "phalanx_middle_middle",
+    11,
+    12
+   ]
+  },
+  "phalanx_distal_ring": {
+   "grupo": "falange_distal",
+   "fma": "FMA24462",
+   "comprimento": 0.015192332068383052,
+   "folga": 0.0016548011277907739,
+   "cadeia": [
+    "phalanx_middle_ring",
+    15,
+    16
+   ]
+  },
+  "phalanx_distal_little": {
+   "grupo": "falange_distal",
+   "fma": "FMA24463",
+   "comprimento": 0.015605865991475936,
+   "folga": 0.0014521316177627031,
+   "cadeia": [
+    "phalanx_middle_little",
+    19,
+    20
+   ]
+  },
+  "radius_distal": {
+   "grupo": "antebraco",
+   "fma": "FMA23464",
+   "comprimento": null,
+   "folga": 0.0,
+   "cadeia": null
+  },
+  "ulna_distal": {
+   "grupo": "antebraco",
+   "fma": "FMA23467",
+   "comprimento": null,
+   "folga": 0.0,
+   "cadeia": null
+  }
+ }
+}

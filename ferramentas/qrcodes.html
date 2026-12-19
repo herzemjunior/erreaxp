@@ -33,7 +33,7 @@
     try {
       const o = await carregarObjeto(e.id);
       if (o.demonstracao) continue;
-      const url = urlPublica(o.id, cat);
+      const url = urlPublica(o.id, cat, o);
       const div = document.createElement('div'); div.className = 'et';
       div.appendChild(await desenharQR(url, 600));
       div.insertAdjacentHTML('beforeend', `<b>${esc(o.nome)}</b><small>${esc(url)}</small>`);

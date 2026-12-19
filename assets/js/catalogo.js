@@ -32,6 +32,7 @@ function card(o, i) {
   if (o.demonstracao) tags.push('<span class="tag tag-warn">Demonstração</span>');
   else if (o.educacional) tags.push(`<span class="tag tag-accent"><span class="dot"></span>Conteúdo educacional${o.anotacoes.length ? ` · ${o.anotacoes.filter((a) => !a.variantes || a.variantes.includes(o.variantes[0].id)).length}` : ''}</span>`);
   if (o.tipo_representacao && ROTULO_REPRESENTACAO[o.tipo_representacao] && o.tipo_representacao !== 'objeto_demonstrativo') tags.push(`<span class="tag">${esc(ROTULO_REPRESENTACAO[o.tipo_representacao])}</span>`);
+  if (o.experiencia) return cardExperiencia(o, i, tags);
   const temModelo = !o.demonstracao && o.arquivos.glb;
   el.innerHTML = `
     <div class="card-media">
@@ -56,6 +57,33 @@ function card(o, i) {
     desenharQR(url, 128).then((c) => alvo.appendChild(c)).catch(() => alvo.remove());
     alvo.addEventListener('click', () => abrirQR(o, url));
   }
+  return el;
+}
+
+function cardExperiencia(o, i, tags) {
+  const el = document.createElement('article');
+  el.className = 'card';
+  el.style.animationDelay = `${Math.min(i, 8) * 60}ms`;
+  const url = urlPublica(o.id, estado.catalogo, o);
+  const selos = ['<span class="tag tag-accent"><span class="dot"></span>Experiência interativa</span>'];
+  if (o.usa_camera) selos.push('<span class="tag">Usa a câmera</span>');
+  el.innerHTML = `
+    <div class="card-media">
+      ${o.arquivos.preview ? `<img src="${esc(o.arquivos.preview)}" alt="${esc(o.nome)}" loading="lazy" decoding="async" width="1200" height="900">` : '<div class="noimg">Sem imagem de apresentação</div>'}
+      <div class="tags">${selos.join('')}</div>
+    </div>
+    <div class="card-body">
+      <div class="card-cat">${esc(o.categoria)}</div>
+      <h3><a href="${esc(o.url_experiencia)}">${esc(o.nome)}</a></h3>
+      <p>${esc(o.descricao)}</p>
+      <button class="card-qr" type="button" aria-label="Ampliar QR Code de ${esc(o.nome)}"></button>
+    </div>
+    <div class="card-actions">
+      <a class="btn btn-primary btn-sm" href="${esc(o.url_experiencia)}">${ICON.ra} Abrir experiência</a>
+    </div>`;
+  const alvo = el.querySelector('.card-qr');
+  desenharQR(url, 128).then((c) => alvo.appendChild(c)).catch(() => alvo.remove());
+  alvo.addEventListener('click', () => abrirQR(o, url));
   return el;
 }
 
@@ -88,8 +116,9 @@ function render() {
   lista.forEach((o, i) => grade.appendChild(card(o, i)));
   if (!lista.length) grade.innerHTML = '<div class="empty">Nenhum objeto corresponde à pesquisa.</div>';
   else if (!termo && estado.categoria === TODAS) grade.appendChild(cardProximo());
-  const n = estado.objetos.filter((o) => !o.demonstracao).length;
-  $('#contagem').textContent = `${n} ${n === 1 ? 'objeto tridimensional publicado' : 'objetos tridimensionais publicados'}`;
+  const n = estado.objetos.filter((o) => !o.demonstracao && !o.experiencia).length;
+  const x = estado.objetos.filter((o) => o.experiencia).length;
+  $('#contagem').textContent = `${n} ${n === 1 ? 'objeto tridimensional publicado' : 'objetos tridimensionais publicados'}` + (x ? ` · ${x} ${x === 1 ? 'experiência interativa' : 'experiências interativas'}` : '');
 }
 
 function renderHeroi() {

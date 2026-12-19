@@ -69,13 +69,18 @@ function normalizar(m, id, pasta) {
     out.variantes.push({ id: 'educacional', nome: 'Versão didática (legendas no modelo)', glb: out.arquivos.educacional_glb, usdz: null });
   }
   out.educacional = out.anotacoes.length > 0 || !!m.pedagogia || !!out.arquivos.educacional_glb;
+  // Experiências interativas (v2.3): páginas próprias, abertas por endereço, em vez do visualizador de GLB.
+  out.experiencia = m.tipo === 'experiencia' && !!m.url;
+  if (out.experiencia) out.url_experiencia = new URL(m.url, BASE).href;
   return out;
 }
 
 /** Endereço público e permanente da página do objeto (usado no QR Code). */
-export function urlPublica(id, catalogo) {
+export function urlPublica(id, catalogo, obj) {
   const fixo = catalogo?.site?.url_publica;
   const base = fixo ? new URL(fixo.endsWith('/') ? fixo : fixo + '/') : BASE;
+  // Experiências interativas apontam direto para a própria página (ex.: anatomy/mao/).
+  if (obj?.experiencia && obj.url) return new URL(obj.url, base).href;
   return new URL(`viewer.html?id=${encodeURIComponent(id)}`, base).href;
 }
 

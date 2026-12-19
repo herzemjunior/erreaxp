@@ -1,0 +1,563 @@
+{
+ "versao": 1,
+ "idioma": "pt-BR",
+ "grupos": {
+  "carpo": {
+   "nome": "Ossos do carpo",
+   "cor": "#9b7bf0"
+  },
+  "metacarpo": {
+   "nome": "Metacarpos",
+   "cor": "#e3bd66"
+  },
+  "falange_proximal": {
+   "nome": "Falanges proximais",
+   "cor": "#6fd39a"
+  },
+  "falange_media": {
+   "nome": "Falanges médias",
+   "cor": "#6fb4f0"
+  },
+  "falange_distal": {
+   "nome": "Falanges distais",
+   "cor": "#f29a5c"
+  },
+  "antebraco": {
+   "nome": "Rádio e ulna (antebraço)",
+   "cor": "#e8e0cc"
+  }
+ },
+ "ossos": [
+  {
+   "id": "carpal_scaphoid",
+   "nome": "Escafoide",
+   "nome_alternativo": "Navicular da mão (termo antigo)",
+   "grupo": "carpo",
+   "grupo_nome": "Ossos do carpo",
+   "cor_didatica": "#9b7bf0",
+   "localizacao": "Lado radial (do polegar) da fileira proximal do carpo.",
+   "descricao": "O maior osso da fileira proximal, alongado e curvo, com um tubérculo palmar palpável na base da tabaqueira anatômica.",
+   "funcao": "Liga funcionalmente as duas fileiras do carpo e transmite forças do punho para o rádio.",
+   "articulacoes": [
+    "Radiocarpal (com o rádio)",
+    "Com o semilunar",
+    "Com o capitato, o trapézio e o trapezoide (mediocarpal)"
+   ],
+   "curiosidade": "É o osso do carpo que mais sofre fraturas, geralmente em quedas com a mão espalmada. Como recebe sangue principalmente pela parte distal, fraturas podem levar à necrose do fragmento proximal.",
+   "pergunta_revisao": "Por que uma fratura do escafoide pode demorar a consolidar?",
+   "dica": "Lado radial (do polegar) da fileira proximal do carpo."
+  },
+  {
+   "id": "carpal_lunate",
+   "nome": "Semilunar",
+   "nome_alternativo": "Lunato",
+   "grupo": "carpo",
+   "grupo_nome": "Ossos do carpo",
+   "cor_didatica": "#9b7bf0",
+   "localizacao": "Centro da fileira proximal, entre o escafoide e o piramidal.",
+   "descricao": "Osso em forma de meia-lua, com a face distal côncava onde se encaixa a cabeça do capitato.",
+   "funcao": "Participa da articulação do punho com o rádio e é peça-chave na estabilidade central do carpo.",
+   "articulacoes": [
+    "Radiocarpal (com o rádio)",
+    "Com o escafoide e o piramidal",
+    "Com o capitato (mediocarpal)"
+   ],
+   "curiosidade": "É o osso do carpo que mais sofre luxações. A necrose do semilunar recebe o nome de doença de Kienböck.",
+   "pergunta_revisao": "Qual osso da fileira distal se encaixa na concavidade do semilunar?",
+   "dica": "Centro da fileira proximal, entre o escafoide e o piramidal."
+  },
+  {
+   "id": "carpal_triquetrum",
+   "nome": "Piramidal",
+   "nome_alternativo": "Triquetro",
+   "grupo": "carpo",
+   "grupo_nome": "Ossos do carpo",
+   "cor_didatica": "#9b7bf0",
+   "localizacao": "Lado ulnar (do dedo mínimo) da fileira proximal.",
+   "descricao": "Osso de formato piramidal, com uma faceta palmar onde se apoia o pisiforme.",
+   "funcao": "Completa a fileira proximal no lado ulnar e transmite forças para o hamato.",
+   "articulacoes": [
+    "Com o semilunar",
+    "Com o pisiforme",
+    "Com o hamato (mediocarpal)"
+   ],
+   "curiosidade": "Não se articula diretamente com a ulna: entre eles há um disco articular de fibrocartilagem.",
+   "pergunta_revisao": "Qual osso se apoia na face palmar do piramidal?",
+   "dica": "Lado ulnar (do dedo mínimo) da fileira proximal."
+  },
+  {
+   "id": "carpal_pisiform",
+   "nome": "Pisiforme",
+   "nome_alternativo": "",
+   "grupo": "carpo",
+   "grupo_nome": "Ossos do carpo",
+   "cor_didatica": "#9b7bf0",
+   "localizacao": "Face palmar do piramidal, no lado ulnar do punho.",
+   "descricao": "O menor osso do carpo, do tamanho de uma ervilha, fácil de palpar na base da eminência hipotenar.",
+   "funcao": "Atua como osso sesamoide do tendão do músculo flexor ulnar do carpo, aumentando a eficiência da tração desse músculo.",
+   "articulacoes": [
+    "Apenas com o piramidal"
+   ],
+   "curiosidade": "Desenvolve-se dentro de um tendão, como a patela no joelho.",
+   "pergunta_revisao": "Por que o pisiforme é considerado um osso sesamoide?",
+   "dica": "Face palmar do piramidal, no lado ulnar do punho."
+  },
+  {
+   "id": "carpal_trapezium",
+   "nome": "Trapézio",
+   "nome_alternativo": "Trapézio (osso)",
+   "grupo": "carpo",
+   "grupo_nome": "Ossos do carpo",
+   "cor_didatica": "#9b7bf0",
+   "localizacao": "Lado radial da fileira distal, na base do polegar.",
+   "descricao": "Osso irregular com uma face em forma de sela para o primeiro metacarpo e um tubérculo palmar.",
+   "funcao": "Forma com o primeiro metacarpo a articulação em sela que permite a oposição do polegar.",
+   "articulacoes": [
+    "Carpometacarpal do polegar (com o 1º metacarpo)",
+    "Com o escafoide e o trapezoide",
+    "Com o 2º metacarpo"
+   ],
+   "curiosidade": "A artrose da base do polegar (rizartrose) acomete justamente a articulação entre o trapézio e o 1º metacarpo.",
+   "pergunta_revisao": "Que movimento do polegar depende da articulação em sela do trapézio?",
+   "dica": "Lado radial da fileira distal, na base do polegar."
+  },
+  {
+   "id": "carpal_trapezoid",
+   "nome": "Trapezoide",
+   "nome_alternativo": "",
+   "grupo": "carpo",
+   "grupo_nome": "Ossos do carpo",
+   "cor_didatica": "#9b7bf0",
+   "localizacao": "Fileira distal, entre o trapézio e o capitato.",
+   "descricao": "O menor osso da fileira distal, em forma de cunha.",
+   "funcao": "Serve de base firme para o segundo metacarpo.",
+   "articulacoes": [
+    "Com o escafoide",
+    "Com o trapézio e o capitato",
+    "Carpometacarpal (com o 2º metacarpo)"
+   ],
+   "curiosidade": "Fica bem encaixado entre os vizinhos, por isso raramente sofre fraturas isoladas.",
+   "pergunta_revisao": "Com qual metacarpo o trapezoide se articula?",
+   "dica": "Fileira distal, entre o trapézio e o capitato."
+  },
+  {
+   "id": "carpal_capitate",
+   "nome": "Capitato",
+   "nome_alternativo": "Grande osso (termo antigo)",
+   "grupo": "carpo",
+   "grupo_nome": "Ossos do carpo",
+   "cor_didatica": "#9b7bf0",
+   "localizacao": "Centro da fileira distal.",
+   "descricao": "O maior osso do carpo, com uma cabeça arredondada que se encaixa no semilunar e no escafoide.",
+   "funcao": "Ocupa o centro do carpo e transmite as forças do terceiro metacarpo para o punho.",
+   "articulacoes": [
+    "Com o escafoide e o semilunar (mediocarpal)",
+    "Com o trapezoide e o hamato",
+    "Carpometacarpal (com o 2º, 3º e 4º metacarpos)"
+   ],
+   "curiosidade": "Costuma ser o primeiro osso do carpo a ossificar, o que ajuda a estimar a idade óssea em radiografias de crianças.",
+   "pergunta_revisao": "Qual é o maior osso do carpo?",
+   "dica": "Centro da fileira distal."
+  },
+  {
+   "id": "carpal_hamate",
+   "nome": "Hamato",
+   "nome_alternativo": "Uncinado",
+   "grupo": "carpo",
+   "grupo_nome": "Ossos do carpo",
+   "cor_didatica": "#9b7bf0",
+   "localizacao": "Lado ulnar da fileira distal.",
+   "descricao": "Osso em cunha com um processo em gancho (hâmulo) na face palmar.",
+   "funcao": "Sustenta o 4º e o 5º metacarpos; o hâmulo ajuda a delimitar o túnel do carpo e o canal de Guyon.",
+   "articulacoes": [
+    "Com o piramidal e o capitato",
+    "Às vezes com o semilunar",
+    "Carpometacarpal (com o 4º e o 5º metacarpos)"
+   ],
+   "curiosidade": "O hâmulo pode fraturar em esportes com taco ou raquete, por causa da pressão repetida do cabo.",
+   "pergunta_revisao": "Que estrutura palmar do hamato limita o túnel do carpo?",
+   "dica": "Lado ulnar da fileira distal."
+  },
+  {
+   "id": "metacarpal_01",
+   "nome": "Primeiro metacarpo",
+   "nome_alternativo": "Metacarpo do polegar",
+   "grupo": "metacarpo",
+   "grupo_nome": "Metacarpos",
+   "cor_didatica": "#e3bd66",
+   "localizacao": "Palma da mão, na linha do polegar.",
+   "descricao": "O mais curto e mais robusto dos metacarpos.",
+   "funcao": "Dá ao polegar mobilidade ampla e permite a oposição, essencial para a preensão.",
+   "articulacoes": [
+    "Carpometacarpal em sela (com o trapézio)",
+    "Metacarpofalângica do polegar"
+   ],
+   "curiosidade": "Fica num plano rotacionado em relação aos outros metacarpos: por isso a unha do polegar não fica voltada para o mesmo lado das outras.",
+   "pergunta_revisao": "Qual dedo continua o primeiro metacarpo?",
+   "dica": "Palma da mão, na linha do polegar."
+  },
+  {
+   "id": "metacarpal_02",
+   "nome": "Segundo metacarpo",
+   "nome_alternativo": "Metacarpo do indicador",
+   "grupo": "metacarpo",
+   "grupo_nome": "Metacarpos",
+   "cor_didatica": "#e3bd66",
+   "localizacao": "Palma da mão, na linha do indicador.",
+   "descricao": "O mais longo dos metacarpos.",
+   "funcao": "Forma, com o terceiro, a parte mais estável da palma, base dos movimentos de precisão do indicador.",
+   "articulacoes": [
+    "Carpometacarpal (com o trapezoide, o trapézio e o capitato)",
+    "Metacarpofalângica do indicador"
+   ],
+   "curiosidade": "Sua base em forma de encaixe o torna quase imóvel em relação ao carpo.",
+   "pergunta_revisao": "Qual dedo continua o segundo metacarpo?",
+   "dica": "Palma da mão, na linha do indicador."
+  },
+  {
+   "id": "metacarpal_03",
+   "nome": "Terceiro metacarpo",
+   "nome_alternativo": "Metacarpo do dedo médio",
+   "grupo": "metacarpo",
+   "grupo_nome": "Metacarpos",
+   "cor_didatica": "#e3bd66",
+   "localizacao": "Palma da mão, na linha do dedo médio.",
+   "descricao": "Tem um processo estiloide na base, no lado dorsal-radial.",
+   "funcao": "Funciona como eixo central da mão; os movimentos de abdução e adução dos dedos são descritos em relação a ele.",
+   "articulacoes": [
+    "Carpometacarpal (com o capitato)",
+    "Metacarpofalângica do dedo médio"
+   ],
+   "curiosidade": "O eixo de referência da mão passa pelo dedo médio, e não pelo polegar.",
+   "pergunta_revisao": "Qual dedo continua o terceiro metacarpo?",
+   "dica": "Palma da mão, na linha do dedo médio."
+  },
+  {
+   "id": "metacarpal_04",
+   "nome": "Quarto metacarpo",
+   "nome_alternativo": "Metacarpo do anelar",
+   "grupo": "metacarpo",
+   "grupo_nome": "Metacarpos",
+   "cor_didatica": "#e3bd66",
+   "localizacao": "Palma da mão, na linha do anelar.",
+   "descricao": "Mais delgado que o terceiro, com pequena mobilidade na base.",
+   "funcao": "Contribui para a concavidade da palma ao fechar a mão.",
+   "articulacoes": [
+    "Carpometacarpal (com o hamato e o capitato)",
+    "Metacarpofalângica do anelar"
+   ],
+   "curiosidade": "Junto com o quinto, permite que a palma forme uma concha ao segurar objetos.",
+   "pergunta_revisao": "Qual dedo continua o quarto metacarpo?",
+   "dica": "Palma da mão, na linha do anelar."
+  },
+  {
+   "id": "metacarpal_05",
+   "nome": "Quinto metacarpo",
+   "nome_alternativo": "Metacarpo do dedo mínimo",
+   "grupo": "metacarpo",
+   "grupo_nome": "Metacarpos",
+   "cor_didatica": "#e3bd66",
+   "localizacao": "Palma da mão, na linha do dedo mínimo.",
+   "descricao": "O mais móvel dos quatro metacarpos mediais.",
+   "funcao": "Permite que o lado ulnar da palma se curve e participa da preensão de força.",
+   "articulacoes": [
+    "Carpometacarpal (com o hamato)",
+    "Metacarpofalângica do dedo mínimo"
+   ],
+   "curiosidade": "A fratura do colo do 5º metacarpo é chamada de “fratura do boxeador”, comum ao socar uma superfície dura.",
+   "pergunta_revisao": "Qual dedo continua o quinto metacarpo?",
+   "dica": "Palma da mão, na linha do dedo mínimo."
+  },
+  {
+   "id": "phalanx_proximal_thumb",
+   "nome": "Falange proximal do polegar",
+   "nome_alternativo": "1ª falange (termo antigo)",
+   "grupo": "falange_proximal",
+   "grupo_nome": "Falanges proximais",
+   "cor_didatica": "#6fd39a",
+   "localizacao": "Base do polegar, logo após o metacarpo.",
+   "descricao": "A maior das falanges do dedo, com base côncava para a cabeça do metacarpo e cabeça com dois côndilos.",
+   "funcao": "Transmite a força da flexão e da extensão a partir da articulação metacarpofalângica.",
+   "articulacoes": [
+    "Metacarpofalângica (MCF)",
+    "Interfalângica (IF) do polegar"
+   ],
+   "curiosidade": "No polegar, ela se articula diretamente com a falange distal: o polegar não tem falange média.",
+   "pergunta_revisao": "Quantas falanges tem o polegar?",
+   "dica": "Base do polegar, logo após o metacarpo."
+  },
+  {
+   "id": "phalanx_proximal_index",
+   "nome": "Falange proximal do indicador",
+   "nome_alternativo": "1ª falange (termo antigo)",
+   "grupo": "falange_proximal",
+   "grupo_nome": "Falanges proximais",
+   "cor_didatica": "#6fd39a",
+   "localizacao": "Base do indicador, logo após o metacarpo.",
+   "descricao": "A maior das falanges do dedo, com base côncava para a cabeça do metacarpo e cabeça com dois côndilos.",
+   "funcao": "Transmite a força da flexão e da extensão a partir da articulação metacarpofalângica.",
+   "articulacoes": [
+    "Metacarpofalângica (MCF)",
+    "Interfalângica proximal (IFP)"
+   ],
+   "curiosidade": "As falanges proximais são as primeiras a se mover quando você fecha a mão.",
+   "pergunta_revisao": "Quantas falanges tem o indicador?",
+   "dica": "Base do indicador, logo após o metacarpo."
+  },
+  {
+   "id": "phalanx_proximal_middle",
+   "nome": "Falange proximal do dedo médio",
+   "nome_alternativo": "1ª falange (termo antigo)",
+   "grupo": "falange_proximal",
+   "grupo_nome": "Falanges proximais",
+   "cor_didatica": "#6fd39a",
+   "localizacao": "Base do dedo médio, logo após o metacarpo.",
+   "descricao": "A maior das falanges do dedo, com base côncava para a cabeça do metacarpo e cabeça com dois côndilos.",
+   "funcao": "Transmite a força da flexão e da extensão a partir da articulação metacarpofalângica.",
+   "articulacoes": [
+    "Metacarpofalângica (MCF)",
+    "Interfalângica proximal (IFP)"
+   ],
+   "curiosidade": "As falanges proximais são as primeiras a se mover quando você fecha a mão.",
+   "pergunta_revisao": "Quantas falanges tem o dedo médio?",
+   "dica": "Base do dedo médio, logo após o metacarpo."
+  },
+  {
+   "id": "phalanx_proximal_ring",
+   "nome": "Falange proximal do anelar",
+   "nome_alternativo": "1ª falange (termo antigo)",
+   "grupo": "falange_proximal",
+   "grupo_nome": "Falanges proximais",
+   "cor_didatica": "#6fd39a",
+   "localizacao": "Base do anelar, logo após o metacarpo.",
+   "descricao": "A maior das falanges do dedo, com base côncava para a cabeça do metacarpo e cabeça com dois côndilos.",
+   "funcao": "Transmite a força da flexão e da extensão a partir da articulação metacarpofalângica.",
+   "articulacoes": [
+    "Metacarpofalângica (MCF)",
+    "Interfalângica proximal (IFP)"
+   ],
+   "curiosidade": "As falanges proximais são as primeiras a se mover quando você fecha a mão.",
+   "pergunta_revisao": "Quantas falanges tem o anelar?",
+   "dica": "Base do anelar, logo após o metacarpo."
+  },
+  {
+   "id": "phalanx_proximal_little",
+   "nome": "Falange proximal do dedo mínimo",
+   "nome_alternativo": "1ª falange (termo antigo)",
+   "grupo": "falange_proximal",
+   "grupo_nome": "Falanges proximais",
+   "cor_didatica": "#6fd39a",
+   "localizacao": "Base do dedo mínimo, logo após o metacarpo.",
+   "descricao": "A maior das falanges do dedo, com base côncava para a cabeça do metacarpo e cabeça com dois côndilos.",
+   "funcao": "Transmite a força da flexão e da extensão a partir da articulação metacarpofalângica.",
+   "articulacoes": [
+    "Metacarpofalângica (MCF)",
+    "Interfalângica proximal (IFP)"
+   ],
+   "curiosidade": "As falanges proximais são as primeiras a se mover quando você fecha a mão.",
+   "pergunta_revisao": "Quantas falanges tem o dedo mínimo?",
+   "dica": "Base do dedo mínimo, logo após o metacarpo."
+  },
+  {
+   "id": "phalanx_middle_index",
+   "nome": "Falange média do indicador",
+   "nome_alternativo": "2ª falange (termo antigo)",
+   "grupo": "falange_media",
+   "grupo_nome": "Falanges médias",
+   "cor_didatica": "#6fb4f0",
+   "localizacao": "Segmento do meio do indicador.",
+   "descricao": "Falange intermediária, entre a proximal e a distal.",
+   "funcao": "Participa da flexão nas articulações interfalângicas proximal e distal.",
+   "articulacoes": [
+    "Interfalângica proximal (IFP)",
+    "Interfalângica distal (IFD)"
+   ],
+   "curiosidade": "O polegar é o único dedo sem falange média.",
+   "pergunta_revisao": "Entre quais articulações fica a falange média do indicador?",
+   "dica": "Segmento do meio do indicador."
+  },
+  {
+   "id": "phalanx_middle_middle",
+   "nome": "Falange média do dedo médio",
+   "nome_alternativo": "2ª falange (termo antigo)",
+   "grupo": "falange_media",
+   "grupo_nome": "Falanges médias",
+   "cor_didatica": "#6fb4f0",
+   "localizacao": "Segmento do meio do dedo médio.",
+   "descricao": "Falange intermediária, entre a proximal e a distal.",
+   "funcao": "Participa da flexão nas articulações interfalângicas proximal e distal.",
+   "articulacoes": [
+    "Interfalângica proximal (IFP)",
+    "Interfalângica distal (IFD)"
+   ],
+   "curiosidade": "O polegar é o único dedo sem falange média.",
+   "pergunta_revisao": "Entre quais articulações fica a falange média do dedo médio?",
+   "dica": "Segmento do meio do dedo médio."
+  },
+  {
+   "id": "phalanx_middle_ring",
+   "nome": "Falange média do anelar",
+   "nome_alternativo": "2ª falange (termo antigo)",
+   "grupo": "falange_media",
+   "grupo_nome": "Falanges médias",
+   "cor_didatica": "#6fb4f0",
+   "localizacao": "Segmento do meio do anelar.",
+   "descricao": "Falange intermediária, entre a proximal e a distal.",
+   "funcao": "Participa da flexão nas articulações interfalângicas proximal e distal.",
+   "articulacoes": [
+    "Interfalângica proximal (IFP)",
+    "Interfalângica distal (IFD)"
+   ],
+   "curiosidade": "O polegar é o único dedo sem falange média.",
+   "pergunta_revisao": "Entre quais articulações fica a falange média do anelar?",
+   "dica": "Segmento do meio do anelar."
+  },
+  {
+   "id": "phalanx_middle_little",
+   "nome": "Falange média do dedo mínimo",
+   "nome_alternativo": "2ª falange (termo antigo)",
+   "grupo": "falange_media",
+   "grupo_nome": "Falanges médias",
+   "cor_didatica": "#6fb4f0",
+   "localizacao": "Segmento do meio do dedo mínimo.",
+   "descricao": "Falange intermediária, entre a proximal e a distal.",
+   "funcao": "Participa da flexão nas articulações interfalângicas proximal e distal.",
+   "articulacoes": [
+    "Interfalângica proximal (IFP)",
+    "Interfalângica distal (IFD)"
+   ],
+   "curiosidade": "O polegar é o único dedo sem falange média.",
+   "pergunta_revisao": "Entre quais articulações fica a falange média do dedo mínimo?",
+   "dica": "Segmento do meio do dedo mínimo."
+  },
+  {
+   "id": "phalanx_distal_thumb",
+   "nome": "Falange distal do polegar",
+   "nome_alternativo": "3ª falange ou falange ungueal (termos antigos)",
+   "grupo": "falange_distal",
+   "grupo_nome": "Falanges distais",
+   "cor_didatica": "#f29a5c",
+   "localizacao": "Ponta do polegar, sob a unha.",
+   "descricao": "A menor falange do dedo, com uma tuberosidade em forma de ferradura na ponta.",
+   "funcao": "Sustenta a polpa digital e o leito da unha, contribuindo para o tato fino e os movimentos de precisão.",
+   "articulacoes": [
+    "Interfalângica (IF) do polegar"
+   ],
+   "curiosidade": "A tuberosidade distal dá firmeza à polpa do dedo, o que melhora a pinça entre o polegar e os outros dedos.",
+   "pergunta_revisao": "Que estrutura da ponta do dedo é sustentada pela falange distal do polegar?",
+   "dica": "Ponta do polegar, sob a unha."
+  },
+  {
+   "id": "phalanx_distal_index",
+   "nome": "Falange distal do indicador",
+   "nome_alternativo": "3ª falange ou falange ungueal (termos antigos)",
+   "grupo": "falange_distal",
+   "grupo_nome": "Falanges distais",
+   "cor_didatica": "#f29a5c",
+   "localizacao": "Ponta do indicador, sob a unha.",
+   "descricao": "A menor falange do dedo, com uma tuberosidade em forma de ferradura na ponta.",
+   "funcao": "Sustenta a polpa digital e o leito da unha, contribuindo para o tato fino e os movimentos de precisão.",
+   "articulacoes": [
+    "Interfalângica distal (IFD)"
+   ],
+   "curiosidade": "A tuberosidade distal dá firmeza à polpa do dedo, o que melhora a pinça entre o polegar e os outros dedos.",
+   "pergunta_revisao": "Que estrutura da ponta do dedo é sustentada pela falange distal do indicador?",
+   "dica": "Ponta do indicador, sob a unha."
+  },
+  {
+   "id": "phalanx_distal_middle",
+   "nome": "Falange distal do dedo médio",
+   "nome_alternativo": "3ª falange ou falange ungueal (termos antigos)",
+   "grupo": "falange_distal",
+   "grupo_nome": "Falanges distais",
+   "cor_didatica": "#f29a5c",
+   "localizacao": "Ponta do dedo médio, sob a unha.",
+   "descricao": "A menor falange do dedo, com uma tuberosidade em forma de ferradura na ponta.",
+   "funcao": "Sustenta a polpa digital e o leito da unha, contribuindo para o tato fino e os movimentos de precisão.",
+   "articulacoes": [
+    "Interfalângica distal (IFD)"
+   ],
+   "curiosidade": "A tuberosidade distal dá firmeza à polpa do dedo, o que melhora a pinça entre o polegar e os outros dedos.",
+   "pergunta_revisao": "Que estrutura da ponta do dedo é sustentada pela falange distal do dedo médio?",
+   "dica": "Ponta do dedo médio, sob a unha."
+  },
+  {
+   "id": "phalanx_distal_ring",
+   "nome": "Falange distal do anelar",
+   "nome_alternativo": "3ª falange ou falange ungueal (termos antigos)",
+   "grupo": "falange_distal",
+   "grupo_nome": "Falanges distais",
+   "cor_didatica": "#f29a5c",
+   "localizacao": "Ponta do anelar, sob a unha.",
+   "descricao": "A menor falange do dedo, com uma tuberosidade em forma de ferradura na ponta.",
+   "funcao": "Sustenta a polpa digital e o leito da unha, contribuindo para o tato fino e os movimentos de precisão.",
+   "articulacoes": [
+    "Interfalângica distal (IFD)"
+   ],
+   "curiosidade": "A tuberosidade distal dá firmeza à polpa do dedo, o que melhora a pinça entre o polegar e os outros dedos.",
+   "pergunta_revisao": "Que estrutura da ponta do dedo é sustentada pela falange distal do anelar?",
+   "dica": "Ponta do anelar, sob a unha."
+  },
+  {
+   "id": "phalanx_distal_little",
+   "nome": "Falange distal do dedo mínimo",
+   "nome_alternativo": "3ª falange ou falange ungueal (termos antigos)",
+   "grupo": "falange_distal",
+   "grupo_nome": "Falanges distais",
+   "cor_didatica": "#f29a5c",
+   "localizacao": "Ponta do dedo mínimo, sob a unha.",
+   "descricao": "A menor falange do dedo, com uma tuberosidade em forma de ferradura na ponta.",
+   "funcao": "Sustenta a polpa digital e o leito da unha, contribuindo para o tato fino e os movimentos de precisão.",
+   "articulacoes": [
+    "Interfalângica distal (IFD)"
+   ],
+   "curiosidade": "A tuberosidade distal dá firmeza à polpa do dedo, o que melhora a pinça entre o polegar e os outros dedos.",
+   "pergunta_revisao": "Que estrutura da ponta do dedo é sustentada pela falange distal do dedo mínimo?",
+   "dica": "Ponta do dedo mínimo, sob a unha."
+  },
+  {
+   "id": "radius_distal",
+   "nome": "Rádio (extremidade distal)",
+   "nome_alternativo": "",
+   "grupo": "antebraco",
+   "grupo_nome": "Rádio e ulna (antebraço)",
+   "cor_didatica": "#e8e0cc",
+   "localizacao": "Lado do polegar do antebraço, em posição anatômica.",
+   "descricao": "Extremidade larga do rádio, com o processo estiloide no lado radial e a incisura ulnar no lado medial.",
+   "funcao": "Articula-se diretamente com o escafoide e o semilunar (articulação radiocarpal) e gira ao redor da ulna nos movimentos de pronação e supinação.",
+   "articulacoes": [
+    "Radiocarpal (com o escafoide e o semilunar)",
+    "Radioulnar distal (com a ulna)"
+   ],
+   "curiosidade": "A fratura da extremidade distal do rádio é uma das fraturas mais comuns em quedas sobre a mão estendida.",
+   "pergunta_revisao": "Quais ossos do carpo se articulam diretamente com o rádio?",
+   "dica": "Lado do polegar do antebraço, em posição anatômica."
+  },
+  {
+   "id": "ulna_distal",
+   "nome": "Ulna (extremidade distal)",
+   "nome_alternativo": "",
+   "grupo": "antebraco",
+   "grupo_nome": "Rádio e ulna (antebraço)",
+   "cor_didatica": "#e8e0cc",
+   "localizacao": "Lado do dedo mínimo do antebraço, em posição anatômica.",
+   "descricao": "Extremidade estreita da ulna, com a cabeça e o processo estiloide.",
+   "funcao": "Dá estabilidade ao antebraço e participa da articulação radioulnar distal. Não se articula diretamente com os ossos do carpo: entre eles há um disco articular de fibrocartilagem.",
+   "articulacoes": [
+    "Radioulnar distal (com o rádio)"
+   ],
+   "curiosidade": "O processo estiloide da ulna é a saliência que você sente no lado do dedo mínimo do punho.",
+   "pergunta_revisao": "A ulna se articula diretamente com os ossos do carpo?",
+   "dica": "Lado do dedo mínimo do antebraço, em posição anatômica."
+  }
+ ],
+ "articulacoes": {
+  "radiocarpal": "Radiocarpal (punho): rádio com escafoide e semilunar.",
+  "mediocarpal": "Mediocarpal: entre as fileiras proximal e distal do carpo.",
+  "cmc": "Carpometacarpal (CMC): carpo com metacarpos; no polegar é uma articulação em sela.",
+  "mcf": "Metacarpofalângica (MCF): metacarpo com falange proximal (\"nós dos dedos\").",
+  "ifp": "Interfalângica proximal (IFP): falange proximal com média.",
+  "ifd": "Interfalângica distal (IFD): falange média com distal.",
+  "if": "Interfalângica (IF) do polegar: falange proximal com distal."
+ }
+}

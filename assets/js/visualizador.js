@@ -363,7 +363,8 @@ async function iniciar() {
     $('#lateral').innerHTML = '';
     return;
   }
-  urlObj = urlPublica(obj.id, catalogo);
+  if (obj.experiencia) { location.replace(obj.url_experiencia); return; }   // QR/links antigos de experiências
+  urlObj = urlPublica(obj.id, catalogo, obj);
   document.title = `${obj.nome} · ERREAXP`;
   document.querySelector('meta[name="description"]').content = obj.descricao || document.title;
   if (obj.demonstracao || !obj.variantes[0]?.glb) {
